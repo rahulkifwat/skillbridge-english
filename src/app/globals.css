@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: Arial, Helvetica, sans-serif;
+
+  /* English Academy palette: deep ink with a teal accent. */
+  --color-brand: #0f766e;
+  --color-brand-hover: #115e59;
+  --color-brand-light: #f0fdfa;
+  --color-ink: #0a1628;
+  --color-ink-soft: #10233a;
+}
+
+:root {
+  color-scheme: light;
+}
+
+/* Visible keyboard focus for every interactive element. */
+:focus-visible {
+  outline: 3px solid #0f766e;
+  outline-offset: 2px;
+}

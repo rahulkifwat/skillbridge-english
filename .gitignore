@@ -1,0 +1,18 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+
+# env files (never commit real values)
+.env*
+!.env.example
+
+# logs and generated files
+*.log
+next-env.d.ts
+*.tsbuildinfo
+
+# media: keep large video/audio out of Git until hosting is decided
+/public/media/
