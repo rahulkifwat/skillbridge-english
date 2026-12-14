@@ -14,5 +14,6 @@
 next-env.d.ts
 *.tsbuildinfo
 
-# media: keep large video/audio out of Git until hosting is decided
-/public/media/
+# media: keep large video/audio out of Git, except the home page video
+/public/media/*
+!/public/media/Video_ENGLISH.mp4
