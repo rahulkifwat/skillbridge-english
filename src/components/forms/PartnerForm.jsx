@@ -3,7 +3,15 @@
 import { useRef, useState } from "react";
 import { submitForm, isValidEmail } from "@/lib/api";
 
-const EMPTY = { institution: "", contactName: "", contactRole: "", institutionalEmail: "", groupSize: "" };
+const EMPTY = {
+  institution: "",
+  contactName: "",
+  contactRole: "",
+  institutionalEmail: "",
+  groupSize: "",
+  phone: "",
+  city: "",
+};
 const FIELD_ORDER = ["institution", "contactName", "contactRole", "institutionalEmail", "groupSize"];
 
 // Partner form (PDF page 12). Fields: institution, contact name and role, institutional email,
@@ -46,7 +54,12 @@ export default function PartnerForm({ copy }) {
     inFlight.current = true;
     setStatus("submitting");
     try {
-      await submitForm("/partners", { ...values, groupSize: Number(values.groupSize) });
+      await submitForm("/partners", {
+        ...values,
+        groupSize: Number(values.groupSize),
+        phone: values.phone.trim(),
+        city: values.city.trim(),
+      });
       setStatus("success");
       setValues(EMPTY);
     } catch {
@@ -76,6 +89,8 @@ export default function PartnerForm({ copy }) {
       {text("partner-contact-role", "contactRole")}
       {text("partner-email", "institutionalEmail", "email")}
       {text("partner-group-size", "groupSize", "number")}
+      {text("partner-phone", "phone", "tel")}
+      {text("partner-city", "city")}
 
       <div className="sm:col-span-2" aria-live="polite">
         {status === "success" && <p role="status" className="rounded-lg bg-teal-50 p-4 text-sm text-teal-900">{copy.success}</p>}

@@ -1,23 +1,39 @@
 import PartnerForm from "@/components/forms/PartnerForm";
-import { H2, H3, PageHero, Prose, Section } from "@/components/ui/primitives";
-import { getLocale } from "@/lib/locale";
+import { H2, H3, ImageSlot, PendingAction, Section } from "@/components/ui/primitives";
+import { copyFor, getLocale } from "@/lib/locale";
 import { PAGES } from "@/content/copy";
 
 export default async function PartnersPage() {
   const locale = await getLocale();
+  const t = copyFor(locale);
   const p = PAGES.partners[locale];
 
   return (
     <>
-      <PageHero title={p.title} intro={p.intro} />
+      <section className="bg-ink py-12 text-white sm:py-16">
+        <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:px-8">
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{p.title}</h1>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">{p.intro}</p>
+            <div className="mt-8">
+              <PendingAction label={p.brochure} note={p.brochurePending} />
+            </div>
+          </div>
+          <ImageSlot label={p.heroImage} pendingLabel={t.pendingPhoto.label} pendingText={t.pendingPhoto.text} className="min-h-64 bg-white/5 text-white" />
+        </div>
+      </section>
+
       <Section>
         <H3>{p.benefitsTitle}</H3>
-        <ul className="mt-4 list-disc space-y-2 pl-6 text-base text-slate-700">
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {p.benefits.map((benefit) => (
-            <li key={benefit}>{benefit}</li>
+            <li key={benefit} className="rounded-2xl border-2 border-teal-600/30 bg-white p-6 text-base font-semibold leading-snug text-ink shadow-sm">
+              {benefit}
+            </li>
           ))}
         </ul>
       </Section>
+
       <Section tone="soft">
         <H2>{p.cta}</H2>
         <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">

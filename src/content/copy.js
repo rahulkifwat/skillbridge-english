@@ -34,6 +34,8 @@ export const COPY = {
     pending: "Pendiente",
     pendingVideo: "Video pendiente de publicación",
     pendingAsset: "El archivo aún no está disponible. El texto de la presentación aparece abajo.",
+    pendingImage: { label: "Imagen pendiente", text: "La fotografía o ilustración aún no está disponible." },
+    pendingPhoto: { label: "Foto pendiente", text: "La fotografía aún no está disponible." },
     watchVideo: "Ver video",
     sampleButton: "Clase de muestra gratuita (2 min)",
   },
@@ -64,6 +66,8 @@ export const COPY = {
     pending: "Pending",
     pendingVideo: "Video not yet published",
     pendingAsset: "The file is not available yet. The presentation text is shown below.",
+    pendingImage: { label: "Image pending", text: "The photo or illustration is not available yet." },
+    pendingPhoto: { label: "Photo pending", text: "The photo is not available yet." },
     watchVideo: "Watch video",
     sampleButton: "Free sample lesson (2 min)",
   },
@@ -88,6 +92,36 @@ export const PAGES = {
       secondaryCta: "Explorar el programa",
       sampleCta: "Clase de muestra gratuita (2 min)",
       scriptTitle: "Guion de la bienvenida del director (texto)",
+      carouselLabel: "Presentación destacada",
+      carouselPrevious: "Diapositiva anterior",
+      carouselNext: "Diapositiva siguiente",
+      carouselPause: "Pausar",
+      carouselPlay: "Reanudar",
+      carouselGoTo: "Ir a la diapositiva",
+      carouselOf: "de",
+      slides: [
+        {
+          title: "Aprende inglés práctico desde cero hasta C1, a tu propio ritmo",
+          text: "24 unidades mensuales estructuradas y evaluaciones orales en vivo con IA por COP 50.000 al mes.",
+          visual: "Estudiante practicando inglés con audífonos en un portátil o celular",
+          ctas: [
+            { label: "Evaluación de ingreso", href: "/evaluacion-de-ingreso" },
+            { label: "Clase de muestra gratuita (2 min)", href: "/clase-de-muestra" },
+          ],
+        },
+        {
+          title: "Practica la conversación 1 a 1 con un avatar docente interactivo",
+          text: "Preguntas de seguimiento en tiempo real y rúbricas orales personalizadas, sin tutorías privadas costosas.",
+          visual: "Vista previa de una conversación interactiva con el avatar docente",
+          ctas: [{ label: "Ver clase de muestra de 2 minutos", href: "/clase-de-muestra" }],
+        },
+        {
+          title: "Lleva un inglés estructurado y alineado con C1 a tu colegio o instituto",
+          text: "Currículo completo de 24 unidades y seguimiento por cohorte para colegios e institutos técnicos.",
+          visual: "Estudiantes de colegio o instituto técnico en un laboratorio de computadoras",
+          ctas: [{ label: "Alianzas institucionales", href: "/convenios" }],
+        },
+      ],
     },
     en: {
       headline: "Learn English at the right level for you",
@@ -105,6 +139,36 @@ export const PAGES = {
       secondaryCta: "Explore the program",
       sampleCta: "Free sample lesson (2 min)",
       scriptTitle: "Director’s welcome script (text)",
+      carouselLabel: "Featured slides",
+      carouselPrevious: "Previous slide",
+      carouselNext: "Next slide",
+      carouselPause: "Pause",
+      carouselPlay: "Play",
+      carouselGoTo: "Go to slide",
+      carouselOf: "of",
+      slides: [
+        {
+          title: "Learn Practical English From Zero to C1 — At Your Own Pace",
+          text: "24 structured monthly units and live AI speaking evaluations for COP 50,000 per month.",
+          visual: "Student practicing English with headphones on a laptop or mobile phone",
+          ctas: [
+            { label: "Placement Assessment", href: "/evaluacion-de-ingreso" },
+            { label: "Free Sample Lesson (2 min)", href: "/clase-de-muestra" },
+          ],
+        },
+        {
+          title: "Practice Speaking 1-on-1 With an Interactive Teaching Avatar",
+          text: "Real-time follow-up questions and personalized oral rubrics without expensive private tutors.",
+          visual: "Interactive avatar conversation preview",
+          ctas: [{ label: "Watch 2-Minute Sample Lesson", href: "/clase-de-muestra" }],
+        },
+        {
+          title: "Bring Structured C1-Aligned English to Your School or Institute",
+          text: "Turnkey 24-unit curriculum and cohort tracking for high schools and technical institutes.",
+          visual: "High school or technical institute students in a computer lab",
+          ctas: [{ label: "Institutional Partnerships", href: "/convenios" }],
+        },
+      ],
     },
   },
 
@@ -121,6 +185,11 @@ export const PAGES = {
       director:
         "Gerardo Mosquera, director de Skillbridge English Academy, presenta el programa y explica al inicio de cada unidad qué vas a aprender y cómo podrás usarlo.",
       cta: "Conocer el programa",
+      portrait: "Retrato de Gerardo Mosquera",
+      bioPending:
+        "La biografía ampliada (formación académica en Estados Unidos y Colombia y trayectoria de liderazgo) se publicará cuando el director apruebe el texto.",
+      valueCards: ["24 unidades mensuales (A0 a C1)", "Práctica oral con IA en tiempo real", "Mensualidad accesible (COP 50.000/mes)"],
+      ctaPlacement: "Haz la evaluación de ingreso",
     },
     en: {
       title: "About Us",
@@ -134,6 +203,11 @@ export const PAGES = {
       director:
         "Gerardo Mosquera, Director of Skillbridge English Academy, introduces the program and explains what you’ll learn and how you’ll use it at the start of each unit.",
       cta: "Learn about the program",
+      portrait: "Portrait of Gerardo Mosquera",
+      bioPending:
+        "The expanded biography (academic formation in the United States and Colombia, and leadership background) will be published when the director approves the text.",
+      valueCards: ["24 Monthly Units (A0 to C1)", "Real-Time AI Speaking Practice", "Accessible Tuition (COP 50,000/month)"],
+      ctaPlacement: "Take Placement Assessment",
     },
   },
 
@@ -153,6 +227,20 @@ export const PAGES = {
       assess:
         "Cada unidad termina con una evaluación. El programa culmina con una prueba escrita en línea y una conversación simulada en tiempo real con un avatar docente.",
       cta: "Conocer mi nivel",
+      roadmapTitle: "Ruta de 24 unidades",
+      roadmap: [
+        { range: "Unidades 1–6", level: "A0–A1", name: "Fundamentos" },
+        { range: "Unidades 7–12", level: "A2", name: "Comunicación práctica" },
+        { range: "Unidades 13–18", level: "B1–B2", name: "Hablante independiente" },
+        { range: "Unidades 19–24", level: "B2+–C1", name: "Avanzado y académico" },
+      ],
+      openUnit1: "Abrir la unidad 1",
+      liveNote:
+        "Las evaluaciones orales en vivo con avatar de IA se realizan en los hitos de cada unidad, además de la evaluación final.",
+      barTitle: "¿Listo para empezar?",
+      barText: "Haz la evaluación de ingreso para conocer tu punto de partida, o inscríbete en la Unidad 1.",
+      barPlacement: "Comenzar evaluación",
+      barEnroll: "Inscribirme (COP 50.000/mes)",
     },
     en: {
       title: "English Program",
@@ -169,6 +257,20 @@ export const PAGES = {
       assess:
         "Each unit ends with an assessment. The program concludes with an online written test and a live simulated conversation with a teaching avatar.",
       cta: "Find my level",
+      roadmapTitle: "The 24-unit roadmap",
+      roadmap: [
+        { range: "Units 1–6", level: "A0–A1", name: "Foundations" },
+        { range: "Units 7–12", level: "A2", name: "Practical Communication" },
+        { range: "Units 13–18", level: "B1–B2", name: "Independent Speaker" },
+        { range: "Units 19–24", level: "B2+–C1", name: "Advanced & Academic" },
+      ],
+      openUnit1: "Open Unit 1",
+      liveNote:
+        "Live AI avatar speaking evaluations take place at unit milestones as well as in the final assessments.",
+      barTitle: "Ready to start?",
+      barText: "Take the placement assessment to find your starting point, or enroll in Unit 1.",
+      barPlacement: "Start assessment",
+      barEnroll: "Enroll Now (COP 50,000/mo)",
     },
   },
 
@@ -189,6 +291,14 @@ export const PAGES = {
         "Los resultados de ambas partes sirven para recomendar tu punto de partida y señalar las habilidades que puedes reforzar.",
       cta: "Comenzar evaluación",
       screensLink: "Ver las pantallas de la evaluación",
+      feeTitle: "Costo y crédito de la evaluación",
+      feeText:
+        "Valor de la Evaluación de Nivel: COP 50.000 (incluye prueba escrita en línea + evaluación oral de 8 minutos con avatar docente). Garantía Nivel Inicial: Si tu resultado te ubica en la Unidad 1 (alfabeto / principiante), los COP 50.000 se abonan 100% a tu primer mes de estudio. Si te ubicas en la Unidad 2 o superior, tu mensualidad (COP 50.000/mes) inicia al activar tu unidad asignada.",
+      directBeginner:
+        "Quienes no tienen conocimientos previos de inglés pueden omitir la prueba de ubicación e inscribirse directamente en la Unidad 1 por COP 50.000 al mes.",
+      readiness: "Antes de empezar, usa un lugar tranquilo y comprueba que tu micrófono funcione.",
+      heroImage: "Estudiante con audífonos hablando en un portátil o celular",
+      resultCta: "Comenzar evaluación de ingreso",
     },
     en: {
       title: "Placement Assessment",
@@ -206,6 +316,14 @@ export const PAGES = {
         "Results from both parts inform your recommended starting point and show which skills you can strengthen.",
       cta: "Start assessment",
       screensLink: "See the assessment screens",
+      feeTitle: "Assessment fee and credit",
+      feeText:
+        "Placement Assessment Fee: COP 50,000 (includes online reading test + 8-minute live avatar speaking evaluation). Unit 1 Guarantee: If you place into Unit 1 (Beginner / Alphabet level), your COP 50,000 fee is credited 100% toward your first month of tuition. If you place into Unit 2 or higher, monthly tuition (COP 50,000/month) begins when you enroll in your assigned unit.",
+      directBeginner:
+        "Students with no prior English may skip the placement test and enroll directly in Unit 1 for COP 50,000 per month.",
+      readiness: "Before you start, use a quiet space and check that your microphone works.",
+      heroImage: "Student with headphones speaking into a laptop or phone",
+      resultCta: "Start placement assessment",
     },
   },
 
@@ -278,6 +396,12 @@ export const PAGES = {
       avatarsTitle: "Por qué usamos avatares docentes",
       avatars:
         "Los avatares presentan las lecciones grabadas. En las evaluaciones orales designadas, conversan contigo en tiempo real y adaptan sus preguntas a tus respuestas. Este modelo nos ayuda a mantener la mensualidad asequible.",
+      noEnrollmentFee: "Sin cuota de inscripción.",
+      ruleTitle: "Evaluación de ingreso y crédito del primer mes",
+      rule: "La evaluación de ingreso cuesta COP 50.000. Si te ubicas en la Unidad 1, se abona 100% a tu primer mes.",
+      enrollCta: "Inscribirme (COP 50.000/mes)",
+      assessCta: "Comenzar evaluación de ingreso",
+      photo: "Estudiante estudiando desde un celular o portátil",
       cta: "Consultar cómo inscribirme",
     },
     en: {
@@ -295,6 +419,12 @@ export const PAGES = {
       avatarsTitle: "Why we use teaching avatars",
       avatars:
         "Teaching avatars present the recorded lessons. In designated speaking assessments, they converse with you in real time and adapt their questions to your answers. This model helps us keep tuition affordable.",
+      noEnrollmentFee: "No enrollment fee.",
+      ruleTitle: "Placement assessment and first-month credit",
+      rule: "The placement assessment costs COP 50,000. If you place into Unit 1, it is credited 100% to your first month.",
+      enrollCta: "Enroll Now (COP 50,000/mo)",
+      assessCta: "Start Placement Assessment",
+      photo: "Student studying on a mobile device or laptop",
       cta: "Ask about enrollment",
     },
   },
@@ -302,6 +432,8 @@ export const PAGES = {
   faq: {
     es: {
       title: "Preguntas frecuentes",
+      advisorImage: "Asesor de apoyo al estudiante",
+      answerPending: "Respuesta pendiente de aprobación por la academia.",
       items: [
         {
           q: "¿Puedo empezar sin saber inglés?",
@@ -320,6 +452,22 @@ export const PAGES = {
           a: "La ruta completa dura 24 meses. Si empiezas en una unidad posterior, tu recorrido dependerá de tu punto de ingreso y tu avance.",
         },
         {
+          q: "¿Recibo un certificado al terminar?",
+          a: null,
+        },
+        {
+          q: "¿Puedo estudiar desde el celular y desde la computadora?",
+          a: null,
+        },
+        {
+          q: "¿Hay contrato? ¿Puedo dejar el programa cuando quiera?",
+          a: "No hay contratos. La mensualidad es mes a mes y no hay cuota de inscripción.",
+        },
+        {
+          q: "¿Cómo se aplica la evaluación de ingreso a mi primer mes?",
+          a: "Si te ubicas en la Unidad 1 (alfabeto / principiante), los COP 50.000 de la evaluación se abonan 100% a tu primer mes de estudio.",
+        },
+        {
           q: "¿Qué significa que C1 sea la meta?",
           a: "El programa está diseñado para desarrollar habilidades avanzadas. Las evaluaciones muestran qué puedes hacer en inglés y qué debes seguir practicando.",
         },
@@ -327,6 +475,8 @@ export const PAGES = {
     },
     en: {
       title: "Frequently Asked Questions",
+      advisorImage: "Student-advisor support",
+      answerPending: "Answer pending approval from the academy.",
       items: [
         {
           q: "Can I start with no English?",
@@ -343,6 +493,22 @@ export const PAGES = {
         {
           q: "How long is the program?",
           a: "The full pathway takes 24 months. If you start in a later unit, your timeline depends on your starting point and progress.",
+        },
+        {
+          q: "Do I receive a certificate when I finish?",
+          a: null,
+        },
+        {
+          q: "Can I study on a smartphone and on a computer?",
+          a: null,
+        },
+        {
+          q: "Is there a contract? Can I leave the program whenever I want?",
+          a: "There are no contracts. Tuition is month to month, and there is no enrollment fee.",
+        },
+        {
+          q: "How does the placement assessment count toward my first month?",
+          a: "If you place into Unit 1 (Beginner / Alphabet level), your COP 50,000 assessment fee is credited 100% toward your first month of study.",
         },
         {
           q: "What does the C1 target mean?",
@@ -362,7 +528,12 @@ export const PAGES = {
         email: "Correo electrónico",
         topic: "Motivo de la consulta",
         message: "Mensaje",
+        phone: "WhatsApp o teléfono (opcional)",
       },
+      responseTime: "Respondemos en un plazo de 24 horas.",
+      whatsapp: "Chatear por WhatsApp",
+      whatsappPending: "El número de WhatsApp aún no está configurado.",
+      image: "Conexión entre la academia y sus estudiantes",
       topics: [
         { value: "inscripcion", label: "Inscripción" },
         { value: "evaluacion", label: "Evaluación de ingreso" },
@@ -390,7 +561,12 @@ export const PAGES = {
         email: "Email address",
         topic: "Topic",
         message: "Message",
+        phone: "WhatsApp or phone number (optional)",
       },
+      responseTime: "We respond within 24 hours.",
+      whatsapp: "Chat on WhatsApp",
+      whatsappPending: "The WhatsApp number is not set up yet.",
+      image: "Academy and student connection",
       topics: [
         { value: "inscripcion", label: "Enrollment" },
         { value: "evaluacion", label: "Placement assessment" },
@@ -424,7 +600,9 @@ export const PAGES = {
       forgot: "Olvidé mi contraseña",
       menuTitle: "Menú del estudiante",
       menu: ["Continuar mi lección", "Mi progreso", "Mis evaluaciones", "Ayuda"],
-      notConnected: "El ingreso a la cuenta todavía no está conectado. Vuelve a intentarlo más tarde.",
+      notice: "Las credenciales del portal del estudiante se envían por correo al confirmar tu inscripción.",
+      lockedHint: "Bloqueado hasta iniciar sesión",
+      dashboardImage: "Vista previa del panel del estudiante",
     },
     en: {
       title: "My Space",
@@ -438,7 +616,9 @@ export const PAGES = {
       forgot: "Forgot my password",
       menuTitle: "Student menu",
       menu: ["Continue my lesson", "My progress", "My assessments", "Help"],
-      notConnected: "Sign-in is not connected yet. Please try again later.",
+      notice: "Student portal credentials are sent by email upon enrollment confirmation.",
+      lockedHint: "Locked until you sign in",
+      dashboardImage: "Student dashboard preview",
     },
   },
 
@@ -449,10 +629,14 @@ export const PAGES = {
         "Ofrece a tus estudiantes una ruta de inglés de 24 meses, con niveles de A1 a C1 como meta, clases guiadas, seguimiento del progreso y evaluaciones orales con criterios comunes.",
       benefitsTitle: "Beneficios para instituciones aliadas",
       benefits: [
-        "Tarifas preferenciales para grupos.",
-        "Cupos de beca según el convenio de cada cohorte.",
-        "Informes de progreso y nivel alcanzado por estudiante.",
+        "Alineación con el MCER A1–C1 y preparación para el Saber 11",
+        "Evaluaciones orales 1 a 1 con IA, sin límite",
+        "Seguimiento del progreso por cohorte para rectores y coordinadores",
+        "Tarifas institucionales preferenciales para grupos",
       ],
+      brochure: "Descargar brochure institucional (PDF)",
+      brochurePending: "El brochure aún no está disponible.",
+      heroImage: "Estudiantes de colegio o instituto técnico usando portátiles o tabletas en un salón",
       cta: "Solicitar un convenio o una demostración",
       fields: {
         institution: "Institución",
@@ -460,6 +644,8 @@ export const PAGES = {
         contactRole: "Cargo del contacto",
         institutionalEmail: "Correo institucional",
         groupSize: "Tamaño estimado del grupo",
+        phone: "WhatsApp o teléfono (opcional)",
+        city: "Ciudad o municipio (opcional)",
       },
       submit: "Solicitar un convenio o una demostración",
       success: "Recibimos tu mensaje. Te responderemos al correo que indicaste.",
@@ -478,10 +664,14 @@ export const PAGES = {
         "Offer your students a structured 24-month pathway from A1 toward C1, with guided lessons, progress tracking, and speaking assessments scored against consistent criteria.",
       benefitsTitle: "Benefits for partner institutions",
       benefits: [
-        "Preferential group tuition rates.",
-        "Scholarship places as agreed for each cohort.",
-        "Individual progress and proficiency reports.",
+        "CEFR A1–C1 Alignment & Saber 11 Readiness",
+        "Unlimited 1-on-1 AI Speaking Evaluations",
+        "Principal & Coordinator Cohort Progress Tracking",
+        "Preferential Institutional Group Pricing",
       ],
+      brochure: "Download Institutional Brochure (PDF)",
+      brochurePending: "The brochure is not available yet.",
+      heroImage: "High school or technical institute students using laptops or tablets in a classroom lab",
       cta: "Request a partnership or demo",
       fields: {
         institution: "Institution",
@@ -489,6 +679,8 @@ export const PAGES = {
         contactRole: "Contact role",
         institutionalEmail: "Institutional email",
         groupSize: "Estimated group size",
+        phone: "WhatsApp or phone number (optional)",
+        city: "City or municipality (optional)",
       },
       submit: "Request a partnership or demo",
       success: "We received your message. We’ll reply to the email address you provided.",

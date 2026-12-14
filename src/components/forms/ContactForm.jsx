@@ -3,8 +3,8 @@
 import { useRef, useState } from "react";
 import { submitForm, isValidEmail } from "@/lib/api";
 
-const EMPTY = { name: "", email: "", topic: "", message: "" };
-const FIELD_ORDER = ["name", "email", "topic", "message"];
+const EMPTY = { name: "", email: "", phone: "", topic: "", message: "" };
+const FIELD_ORDER = ["name", "email", "phone", "topic", "message"];
 
 // The backend accepts a fixed set of inquiry types (its INQUIRY_TYPES list). Each form topic maps to one.
 // The PDF does not define this mapping; the owner should confirm it.
@@ -59,6 +59,7 @@ export default function ContactForm({ copy, locale }) {
       await submitForm("/contact", {
         name: values.name.trim(),
         email: values.email.trim(),
+        phone: values.phone.trim(),
         inquiryType: INQUIRY_TYPE_BY_TOPIC[values.topic] || "other",
         subject: topic.label,
         message: values.message.trim(),
@@ -91,6 +92,11 @@ export default function ContactForm({ copy, locale }) {
         <label htmlFor="contact-email" className="block text-sm font-semibold text-ink">{copy.fields.email}</label>
         <input id="contact-email" ref={(el) => (refs.current.email = el)} type="email" autoComplete="email" value={values.email} onChange={update("email")} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "contact-email-error" : undefined} className={fieldClass(errors.email)} />
         {errors.email && <p id="contact-email-error" role="alert" className="mt-1 text-sm text-red-700">{errors.email}</p>}
+      </div>
+
+      <div>
+        <label htmlFor="contact-phone" className="block text-sm font-semibold text-ink">{copy.fields.phone}</label>
+        <input id="contact-phone" ref={(el) => (refs.current.phone = el)} type="tel" autoComplete="tel" value={values.phone} onChange={update("phone")} className={fieldClass(false)} />
       </div>
 
       <div>

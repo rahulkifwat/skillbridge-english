@@ -1,3 +1,4 @@
+import HeroCarousel from "@/components/home/HeroCarousel";
 import { ButtonLink, H2, Section, VideoFigure } from "@/components/ui/primitives";
 import { copyFor, getLocale } from "@/lib/locale";
 import { DIRECTOR_SCRIPT, PAGES } from "@/content/copy";
@@ -7,41 +8,35 @@ export default async function HomePage() {
   const t = copyFor(locale);
   const p = PAGES.home[locale];
 
+  const labels = {
+    label: p.carouselLabel,
+    previous: p.carouselPrevious,
+    next: p.carouselNext,
+    pause: p.carouselPause,
+    play: p.carouselPlay,
+    goTo: p.carouselGoTo,
+    of: p.carouselOf,
+  };
+
   return (
     <>
-      <section className="bg-ink py-14 text-white sm:py-20">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:px-8">
-          <div>
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{p.headline}</h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">{p.intro}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/evaluacion-de-ingreso">{p.primaryCta}</ButtonLink>
-              <ButtonLink href="/programa" variant="outline">{p.secondaryCta}</ButtonLink>
-            </div>
-            <p className="mt-4 text-sm">
-              <a href="/clase-de-muestra" className="font-semibold text-teal-300 underline-offset-4 hover:underline">
-                {p.sampleCta}
-              </a>
-            </p>
-          </div>
+      <HeroCarousel slides={p.slides} labels={labels} pendingImage={t.pendingImage} />
 
-          <div className="rounded-2xl border border-white/15 bg-ink-soft p-6">
-            <h2 className="text-lg font-semibold">{p.programTitle}</h2>
-            <ul className="mt-4 space-y-3">
-              {p.programFacts.map((fact) => (
-                <li key={fact} className="rounded-lg bg-white/5 px-4 py-3 text-base font-medium">{fact}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
+      <Section tone="soft">
+        <H2>{p.programTitle}</H2>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+          {p.programFacts.map((fact) => (
+            <li key={fact} className="rounded-lg border border-slate-200 bg-white px-4 py-3 text-base font-medium text-ink">{fact}</li>
+          ))}
+        </ul>
+      </Section>
 
       <Section>
         <div className="grid gap-10 lg:grid-cols-2">
           <VideoFigure
             title={p.welcomeTitle}
             duration={`${t.watchVideo} · ${p.welcomeDuration}`}
-            src="/media/homepage-video.mp4"
+            src="/media/Video_ENGLISH.mp4"
           >
             <p className="mt-4 text-base text-slate-700">{p.welcomeText}</p>
           </VideoFigure>

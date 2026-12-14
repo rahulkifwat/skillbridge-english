@@ -1,11 +1,14 @@
-import { Card, H2, H3, PageHero, Prose, Section } from "@/components/ui/primitives";
-import { getLocale } from "@/lib/locale";
+import { HiLockClosed } from "react-icons/hi2";
+import { Card, H2, H3, ImageSlot, PageHero, Prose, Section } from "@/components/ui/primitives";
+import { copyFor, getLocale } from "@/lib/locale";
 import { PAGES } from "@/content/copy";
 
 // The sign-in form is shown with its fields and buttons, but it cannot submit: the account service
 // is not part of this project yet. Nothing is sent, and the page says so.
+// The student menu is shown as locked until a student signs in (upgrade spec, section 7).
 export default async function MySpacePage() {
   const locale = await getLocale();
+  const t = copyFor(locale);
   const p = PAGES.myspace[locale];
 
   return (
@@ -25,20 +28,29 @@ export default async function MySpacePage() {
                 <label htmlFor="myspace-password" className="block text-sm font-semibold text-ink">{p.passwordLabel}</label>
                 <input id="myspace-password" type="password" autoComplete="current-password" disabled className="mt-1 w-full rounded-lg border border-slate-300 bg-slate-100 px-4 py-3 text-base" />
               </div>
-              <p id="myspace-status" role="status" className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">{p.notConnected}</p>
+              <p id="myspace-status" className="rounded-lg bg-teal-50 p-3 text-sm text-teal-900">{p.notice}</p>
               <div className="flex flex-wrap gap-3">
                 <button type="submit" disabled className="rounded-lg bg-teal-600 px-5 py-3 text-sm font-semibold text-white opacity-60">{p.signIn}</button>
                 <button type="button" disabled className="rounded-lg border border-slate-300 px-5 py-3 text-sm font-semibold text-ink opacity-60">{p.createAccount}</button>
                 <button type="button" disabled className="rounded-lg px-3 py-3 text-sm font-semibold text-teal-800 underline opacity-60">{p.forgot}</button>
               </div>
             </form>
+            <div className="mt-8">
+              <ImageSlot label={p.dashboardImage} pendingLabel={t.pendingImage.label} pendingText={t.pendingImage.text} className="min-h-48" />
+            </div>
           </div>
 
           <Card>
             <H3>{p.menuTitle}</H3>
             <ul className="mt-4 space-y-2">
               {p.menu.map((item) => (
-                <li key={item} className="rounded-lg bg-slate-50 px-4 py-3 text-base text-ink">{item}</li>
+                <li key={item} className="flex items-center justify-between gap-3 rounded-lg bg-slate-50 px-4 py-3 text-base text-slate-500">
+                  <span>{item}</span>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500">
+                    <HiLockClosed className="h-4 w-4" aria-hidden="true" />
+                    {p.lockedHint}
+                  </span>
+                </li>
               ))}
             </ul>
           </Card>

@@ -37,6 +37,9 @@ Copy `.env.example` to `.env.local` and set:
 | --- | --- |
 | `NEXT_PUBLIC_API_URL` | Base path the forms call. Set to `/api` to use the SkillBridge backend through this site. Empty means nothing is sent. |
 | `BACKEND_URL` | Origin of the SkillBridge backend that `/api/*` is forwarded to (server-side only, default `http://localhost:5000`). |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Digits only, country code first (for example `573001234567`). Enables the "Chat on WhatsApp" button on the contact page. Empty shows the button as pending. |
+
+The website upgrade specification is tracked item by item in `docs/upgrade-spec-status.md`, including what is pending an asset, a decision, or Spanish approval.
 
 `next.config.mjs` forwards `/api/*` to `BACKEND_URL/api/*`, so the browser never calls the backend directly and the backend's CORS list is not used. `.env.local` (not committed) holds the local values.
 

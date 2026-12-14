@@ -75,8 +75,31 @@ export function Steps({ items }) {
   );
 }
 
-// Video slot. The PDF specifies the video, but no media file is provided, so the slot shows the
-// status and the script text instead of a fake player.
+// Image slot for a photo or illustration the PDF specifies but that has not been supplied. It names the
+// visual the spec asks for and says the file is pending, instead of showing a stock image.
+export function ImageSlot({ label, pendingLabel, pendingText, className = "" }) {
+  return (
+    <figure aria-label={label} className={`flex min-h-48 flex-col justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-6 text-center ${className}`}>
+      <p className="text-sm font-semibold text-amber-800">{pendingLabel}</p>
+      <p className="mt-1 text-sm text-slate-700">{pendingText}</p>
+      <figcaption className="mt-3 text-sm text-slate-600">{label}</figcaption>
+    </figure>
+  );
+}
+
+// A call-to-action whose target does not exist yet (for example, a PDF file that has not been supplied).
+// It is announced as disabled, and the reason is shown next to it.
+export function PendingAction({ label, note }) {
+  return (
+    <div className="flex flex-col items-start gap-2">
+      <span aria-disabled="true" className="inline-flex cursor-not-allowed items-center rounded-lg border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-500">
+        {label}
+      </span>
+      <p className="text-sm text-slate-600">{note}</p>
+    </div>
+  );
+}
+
 // Playable video with native controls. Used when the file exists under public/media.
 export function VideoFigure({ title, duration, src, children }) {
   return (
