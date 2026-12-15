@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ImageSlot } from "@/components/ui/primitives";
 
@@ -59,12 +60,25 @@ export default function HeroCarousel({ slides, labels, pendingImage }) {
                     ))}
                   </div>
                 </div>
-                <ImageSlot
-                  label={slide.visual}
-                  pendingLabel={pendingImage.label}
-                  pendingText={pendingImage.text}
-                  className="min-h-56 bg-white/5 text-white"
-                />
+                {slide.image ? (
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white/5">
+                    <Image
+                      src={slide.image}
+                      alt={slide.visual}
+                      fill
+                      sizes="(min-width: 1024px) 40vw, 100vw"
+                      className="object-cover"
+                      priority={i === 0}
+                    />
+                  </div>
+                ) : (
+                  <ImageSlot
+                    label={slide.visual}
+                    pendingLabel={pendingImage.label}
+                    pendingText={pendingImage.text}
+                    className="min-h-56 bg-white/5 text-white"
+                  />
+                )}
               </div>
             );
           })}

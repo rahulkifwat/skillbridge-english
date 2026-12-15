@@ -17,3 +17,4 @@ next-env.d.ts
 # media: keep large video/audio out of Git, except the home page video
 /public/media/*
 !/public/media/Video_ENGLISH.mp4
+.gstack/

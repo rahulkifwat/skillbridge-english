@@ -36,7 +36,7 @@ export default async function HomePage() {
           <VideoFigure
             title={p.welcomeTitle}
             duration={`${t.watchVideo} · ${p.welcomeDuration}`}
-            src="/media/Video_ENGLISH.mp4"
+            src={locale === "es" ? "/media/director_message_spanish.mp4" : "/media/Video_ENGLISH.mp4"}
           >
             <p className="mt-4 text-base text-slate-700">{p.welcomeText}</p>
           </VideoFigure>
