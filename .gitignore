@@ -14,7 +14,12 @@
 next-env.d.ts
 *.tsbuildinfo
 
-# media: keep large video/audio out of Git, except the home page video
+# media: keep large video/audio out of Git, except the files the site uses
 /public/media/*
 !/public/media/Video_ENGLISH.mp4
+!/public/media/director_message_spanish.mp4
+!/public/media/english_lesson_video.mp4
+!/public/media/Student_practicing_English_with_headphones.jfif
+!/public/media/Interactive_avatar_conversation_preview.jfif
+!/public/media/High_school_or_technical_institute_students_in_a_computer_lab.jfif
 .gstack/
