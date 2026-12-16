@@ -21,7 +21,7 @@ export default async function PlacementPage() {
               <ButtonLink href="/evaluacion-de-ingreso/pantallas" variant="outline">{p.screensLink}</ButtonLink>
             </div>
           </div>
-          <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-white/5">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white/5">
             <Image
               src="/media/Student_practicing_English_with_headphones.png"
               alt={p.heroImage}

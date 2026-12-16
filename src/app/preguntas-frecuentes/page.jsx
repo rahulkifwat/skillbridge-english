@@ -1,10 +1,10 @@
-import { ImageSlot, PageHero, Section } from "@/components/ui/primitives";
-import { copyFor, getLocale } from "@/lib/locale";
+import Image from "next/image";
+import { PageHero, Section } from "@/components/ui/primitives";
+import { getLocale } from "@/lib/locale";
 import { PAGES } from "@/content/copy";
 
 export default async function FaqPage() {
   const locale = await getLocale();
-  const t = copyFor(locale);
   const p = PAGES.faq[locale];
 
   return (
@@ -12,12 +12,15 @@ export default async function FaqPage() {
       <PageHero title={p.title} />
       <Section>
         <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:items-start">
-          <ImageSlot
-            label={p.advisorImage}
-            pendingLabel={t.pendingPhoto.label}
-            pendingText={t.pendingPhoto.text}
-            className="min-h-64"
-          />
+          <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-slate-100">
+            <Image
+              src="/media/Interactive_avatar_conversation_preview.png"
+              alt={p.advisorImage}
+              fill
+              sizes="(min-width: 1024px) 33vw, 100vw"
+              className="object-cover"
+            />
+          </div>
           <ul className="space-y-4">
             {p.items.map((item) => (
               <li key={item.q}>

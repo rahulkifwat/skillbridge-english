@@ -1,6 +1,7 @@
+import Image from "next/image";
 import ContactForm from "@/components/forms/ContactForm";
-import { ImageSlot, PageHero, PendingAction, Prose, Section } from "@/components/ui/primitives";
-import { copyFor, getLocale } from "@/lib/locale";
+import { PageHero, PendingAction, Prose, Section } from "@/components/ui/primitives";
+import { getLocale } from "@/lib/locale";
 import { PAGES } from "@/content/copy";
 
 // The WhatsApp number is not in the spec. Set NEXT_PUBLIC_WHATSAPP_NUMBER (digits, country code first,
@@ -9,7 +10,6 @@ const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(
 
 export default async function ContactPage() {
   const locale = await getLocale();
-  const t = copyFor(locale);
   const p = PAGES.contact[locale];
 
   return (
@@ -20,7 +20,15 @@ export default async function ContactPage() {
           <div>
             <Prose className="mt-0 text-lg">{p.intro}</Prose>
             <div className="mt-8">
-              <ImageSlot label={p.image} pendingLabel={t.pendingPhoto.label} pendingText={t.pendingPhoto.text} className="min-h-56" />
+              <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-slate-100">
+                <Image
+                  src="/media/Interactive_avatar_conversation_preview.png"
+                  alt={p.image}
+                  fill
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
             <div className="mt-8 space-y-3">
               {WHATSAPP_NUMBER ? (
