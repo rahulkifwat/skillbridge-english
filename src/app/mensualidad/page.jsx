@@ -1,10 +1,10 @@
-import { ButtonLink, Card, H2, H3, ImageSlot, Prose, Section } from "@/components/ui/primitives";
-import { copyFor, getLocale } from "@/lib/locale";
+import Image from "next/image";
+import { ButtonLink, Card, H2, H3, Prose, Section } from "@/components/ui/primitives";
+import { getLocale } from "@/lib/locale";
 import { PAGES } from "@/content/copy";
 
 export default async function PricingPage() {
   const locale = await getLocale();
-  const t = copyFor(locale);
   const p = PAGES.pricing[locale];
 
   const actions = (
@@ -24,7 +24,15 @@ export default async function PricingPage() {
             <p className="mt-2 text-base text-white/85">{p.priceNote} {p.noEnrollmentFee}</p>
             <div className="mt-8">{actions}</div>
           </div>
-          <ImageSlot label={p.photo} pendingLabel={t.pendingPhoto.label} pendingText={t.pendingPhoto.text} className="min-h-56 bg-white/5 text-white" />
+          <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-white/5">
+            <Image
+              src="/media/Student_practicing_English_with_headphones.png"
+              alt={p.photo}
+              fill
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover"
+            />
+          </div>
         </div>
       </section>
 
