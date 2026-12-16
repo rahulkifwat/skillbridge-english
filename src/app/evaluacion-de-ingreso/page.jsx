@@ -1,4 +1,5 @@
-import { ButtonLink, Card, H2, ImageSlot, Prose, Section, Steps } from "@/components/ui/primitives";
+import Image from "next/image";
+import { ButtonLink, Card, H2, Prose, Section, Steps } from "@/components/ui/primitives";
 import { copyFor, getLocale } from "@/lib/locale";
 import { PAGES } from "@/content/copy";
 
@@ -20,12 +21,16 @@ export default async function PlacementPage() {
               <ButtonLink href="/evaluacion-de-ingreso/pantallas" variant="outline">{p.screensLink}</ButtonLink>
             </div>
           </div>
-          <ImageSlot
-            label={p.heroImage}
-            pendingLabel={t.pendingPhoto.label}
-            pendingText={t.pendingPhoto.text}
-            className="min-h-64 bg-white/5 text-white"
-          />
+          <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-white/5">
+            <Image
+              src="/media/Student_practicing_English_with_headphones.png"
+              alt={p.heroImage}
+              fill
+              priority
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover"
+            />
+          </div>
         </div>
       </section>
 
