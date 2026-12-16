@@ -31,7 +31,7 @@ export default function MobileNav({ items, label, openLabel, closeLabel }) {
   }, [open]);
 
   return (
-    <div className="xl:hidden">
+    <div className="2xl:hidden">
       <button
         ref={buttonRef}
         type="button"
