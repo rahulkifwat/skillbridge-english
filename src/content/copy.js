@@ -132,7 +132,7 @@ export const PAGES = {
         "Start with the alphabet or build on the English you already know. Study online with recorded lessons, games, interactive exercises, and speaking assessments.",
       welcomeTitle: "Welcome from the Director",
       welcomeText: "Meet Gerardo Mosquera and learn how to get started.",
-      welcomeDuration: "3 min",
+      welcomeDuration: "2 min",
       programTitle: "Program at a glance",
       programFacts: ["24 units", "24 months for the full program", "COP 50,000 per month"],
       howTitle: "How to get started",
@@ -188,12 +188,10 @@ export const PAGES = {
       approach:
         "Cada unidad te propone una tarea concreta, desde deletrear tu nombre hasta presentar y defender una recomendación. Practicas con ejemplos, recibes retroalimentación y demuestras lo aprendido al final de la unidad.",
       directorTitle: "Conoce al director",
+      directorName: "Gerardo Mosquera, M.Ed. — Fundador y Director Académico",
       director:
-        "Gerardo Mosquera, director de Skillbridge English Academy, presenta el programa y explica al inicio de cada unidad qué vas a aprender y cómo podrás usarlo.",
+        "Gerardo Mosquera, M.Ed. es educador, investigador y directivo académico con doble licenciatura en Psicología y Enseñanza del Español como Segunda Lengua, y una Maestría en Políticas Educativas, Fundamentos y Administración de Portland State University (Estados Unidos). A lo largo de su trayectoria como docente, rector de colegio y presidente universitario en contextos internacionales y en Colombia, se ha especializado en el diseño de rutas de aprendizaje estructuradas y sistemas de evaluación institucional. Fundó SkillBridge English Academy para unir el rigor pedagógico explícito con tutores interactivos de inteligencia artificial, ofreciendo a estudiantes e instituciones una ruta accesible y medible desde nivel inicial (A0) hasta dominio avanzado (C1).",
       cta: "Conocer el programa",
-      portrait: "Retrato de Gerardo Mosquera",
-      bioPending:
-        "La biografía ampliada (formación académica en Estados Unidos y Colombia y trayectoria de liderazgo) se publicará cuando el director apruebe el texto.",
       valueCards: ["24 unidades mensuales (A0 a C1)", "Práctica oral con IA en tiempo real", "Mensualidad accesible (COP 50.000/mes)"],
       ctaPlacement: "Haz la evaluación de ingreso",
     },
@@ -206,12 +204,10 @@ export const PAGES = {
       approach:
         "Each unit gives you a practical task, from spelling your name to presenting and defending a recommendation. You practice with examples, receive feedback, and show what you’ve learned at the end of the unit.",
       directorTitle: "Meet the director",
+      directorName: "Gerardo Mosquera, M.Ed. — Founder & Academic Director",
       director:
-        "Gerardo Mosquera, Director of Skillbridge English Academy, introduces the program and explains what you’ll learn and how you’ll use it at the start of each unit.",
+        "Gerardo Mosquera, M.Ed. is an educator, researcher, and academic leader with dual bachelor’s degrees in Psychology and Teaching Spanish as a Second Language and a Master’s degree in Educational Policy, Foundations, and Administration from Portland State University (United States). Over a career spanning classroom instruction, school principalship, and college presidency across international and Colombian educational settings, he has focused on designing structured, measurable learning pathways and institutional evaluation systems. He founded SkillBridge English Academy to unite explicit pedagogical rigor with interactive AI speaking technology—giving learners and educational institutions an accessible, high-accountability pathway from beginner (A0) to advanced fluency (C1).",
       cta: "Learn about the program",
-      portrait: "Portrait of Gerardo Mosquera",
-      bioPending:
-        "The expanded biography (academic formation in the United States and Colombia, and leadership background) will be published when the director approves the text.",
       valueCards: ["24 Monthly Units (A0 to C1)", "Real-Time AI Speaking Practice", "Accessible Tuition (COP 50,000/month)"],
       ctaPlacement: "Take Placement Assessment",
     },
@@ -299,7 +295,7 @@ export const PAGES = {
       screensLink: "Ver las pantallas de la evaluación",
       feeTitle: "Costo y crédito de la evaluación",
       feeText:
-        "Valor de la Evaluación de Nivel: COP 50.000 (incluye prueba escrita en línea + evaluación oral de 8 minutos con avatar docente). Garantía Nivel Inicial: Si tu resultado te ubica en la Unidad 1 (alfabeto / principiante), los COP 50.000 se abonan 100% a tu primer mes de estudio. Si te ubicas en la Unidad 2 o superior, tu mensualidad (COP 50.000/mes) inicia al activar tu unidad asignada.",
+        "La evaluación de ubicación tiene un costo de COP 50.000. Si quedas ubicado en la Unidad 1 (nivel inicial), el 100 % se abona a tu primer mes de estudio. Si quedas ubicado en la Unidad 8 o superior, el valor cubre tu evaluación oral con avatar de IA y revisión académica, y tu mensualidad inicia al matricularte en tu unidad asignada.",
       directBeginner:
         "Quienes no tienen conocimientos previos de inglés pueden omitir la prueba de ubicación e inscribirse directamente en la Unidad 1 por COP 50.000 al mes.",
       readiness: "Antes de empezar, usa un lugar tranquilo y comprueba que tu micrófono funcione.",
@@ -324,7 +320,7 @@ export const PAGES = {
       screensLink: "See the assessment screens",
       feeTitle: "Assessment fee and credit",
       feeText:
-        "Placement Assessment Fee: COP 50,000 (includes online reading test + 8-minute live avatar speaking evaluation). Unit 1 Guarantee: If you place into Unit 1 (Beginner / Alphabet level), your COP 50,000 fee is credited 100% toward your first month of tuition. If you place into Unit 2 or higher, monthly tuition (COP 50,000/month) begins when you enroll in your assigned unit.",
+        "The placement assessment costs COP 50,000. If you place into Unit 1 (Beginner / Alphabet level), your COP 50,000 assessment fee is credited 100% toward your first month of study. If you place into Unit 8 or higher, the fee covers your live AI avatar evaluation and academic review, and regular monthly tuition begins when you enroll in your assigned unit.",
       directBeginner:
         "Students with no prior English may skip the placement test and enroll directly in Unit 1 for COP 50,000 per month.",
       readiness: "Before you start, use a quiet space and check that your microphone works.",
@@ -404,7 +400,7 @@ export const PAGES = {
         "Los avatares presentan las lecciones grabadas. En las evaluaciones orales designadas, conversan contigo en tiempo real y adaptan sus preguntas a tus respuestas. Este modelo nos ayuda a mantener la mensualidad asequible.",
       noEnrollmentFee: "Sin cuota de inscripción.",
       ruleTitle: "Evaluación de ingreso y crédito del primer mes",
-      rule: "La evaluación de ingreso cuesta COP 50.000. Si te ubicas en la Unidad 1, se abona 100% a tu primer mes.",
+      rule: "La evaluación de ubicación tiene un costo de COP 50.000. Si quedas ubicado en la Unidad 1 (nivel inicial), el 100 % se abona a tu primer mes de estudio. Si quedas ubicado en la Unidad 8 o superior, el valor cubre tu evaluación oral con avatar de IA y revisión académica, y tu mensualidad inicia al matricularte en tu unidad asignada.",
       enrollCta: "Inscribirme (COP 50.000/mes)",
       assessCta: "Comenzar evaluación de ingreso",
       photo: "Estudiante estudiando desde un celular o portátil",
@@ -427,7 +423,7 @@ export const PAGES = {
         "Teaching avatars present the recorded lessons. In designated speaking assessments, they converse with you in real time and adapt their questions to your answers. This model helps us keep tuition affordable.",
       noEnrollmentFee: "No enrollment fee.",
       ruleTitle: "Placement assessment and first-month credit",
-      rule: "The placement assessment costs COP 50,000. If you place into Unit 1, it is credited 100% to your first month.",
+      rule: "The placement assessment costs COP 50,000. If you place into Unit 1 (Beginner / Alphabet level), your COP 50,000 assessment fee is credited 100% toward your first month of study. If you place into Unit 8 or higher, the fee covers your live AI avatar evaluation and academic review, and regular monthly tuition begins when you enroll in your assigned unit.",
       enrollCta: "Enroll Now (COP 50,000/mo)",
       assessCta: "Start Placement Assessment",
       photo: "Student studying on a mobile device or laptop",
@@ -471,7 +467,7 @@ export const PAGES = {
         },
         {
           q: "¿Cómo se aplica la evaluación de ingreso a mi primer mes?",
-          a: "Si te ubicas en la Unidad 1 (alfabeto / principiante), los COP 50.000 de la evaluación se abonan 100% a tu primer mes de estudio.",
+          a: "La evaluación de ubicación tiene un costo de COP 50.000. Si quedas ubicado en la Unidad 1 (nivel inicial), el 100 % se abona a tu primer mes de estudio. Si quedas ubicado en la Unidad 8 o superior, el valor cubre tu evaluación oral con avatar de IA y revisión académica, y tu mensualidad inicia al matricularte en tu unidad asignada.",
         },
         {
           q: "¿Qué significa que C1 sea la meta?",
@@ -514,7 +510,7 @@ export const PAGES = {
         },
         {
           q: "How does the placement assessment count toward my first month?",
-          a: "If you place into Unit 1 (Beginner / Alphabet level), your COP 50,000 assessment fee is credited 100% toward your first month of study.",
+          a: "The placement assessment costs COP 50,000. If you place into Unit 1 (Beginner / Alphabet level), your COP 50,000 assessment fee is credited 100% toward your first month of study. If you place into Unit 8 or higher, the fee covers your live AI avatar evaluation and academic review, and regular monthly tuition begins when you enroll in your assigned unit.",
         },
         {
           q: "What does the C1 target mean?",
@@ -538,8 +534,7 @@ export const PAGES = {
       },
       responseTime: "Respondemos en un plazo de 24 horas.",
       whatsapp: "Chatear por WhatsApp",
-      whatsappPending: "El número de WhatsApp aún no está configurado.",
-      image: "Conexión entre la academia y sus estudiantes",
+      image: "Asesora de atención al estudiante con audífonos en una oficina luminosa",
       topics: [
         { value: "inscripcion", label: "Inscripción" },
         { value: "evaluacion", label: "Evaluación de ingreso" },
@@ -571,8 +566,7 @@ export const PAGES = {
       },
       responseTime: "We respond within 24 hours.",
       whatsapp: "Chat on WhatsApp",
-      whatsappPending: "The WhatsApp number is not set up yet.",
-      image: "Academy and student connection",
+      image: "Student support advisor with a headset at a bright office desk",
       topics: [
         { value: "inscripcion", label: "Enrollment" },
         { value: "evaluacion", label: "Placement assessment" },
@@ -641,8 +635,7 @@ export const PAGES = {
         "Tarifas institucionales preferenciales para grupos",
       ],
       brochure: "Descargar brochure institucional (PDF)",
-      brochurePending: "El brochure aún no está disponible.",
-      heroImage: "Estudiantes de colegio o instituto técnico usando portátiles o tabletas en un salón",
+      heroImage: "Asesora de apoyo estudiantil revisa un folleto con un estudiante en un espacio del campus",
       cta: "Solicitar un convenio o una demostración",
       fields: {
         institution: "Institución",
@@ -676,8 +669,7 @@ export const PAGES = {
         "Preferential Institutional Group Pricing",
       ],
       brochure: "Download Institutional Brochure (PDF)",
-      brochurePending: "The brochure is not available yet.",
-      heroImage: "High school or technical institute students using laptops or tablets in a classroom lab",
+      heroImage: "Student support advisor reviews a brochure with a student in a campus common area",
       cta: "Request a partnership or demo",
       fields: {
         institution: "Institution",

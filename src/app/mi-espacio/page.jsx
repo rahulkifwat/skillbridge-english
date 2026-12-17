@@ -1,6 +1,7 @@
+import Image from "next/image";
 import { HiLockClosed } from "react-icons/hi2";
-import { Card, H2, H3, ImageSlot, PageHero, Prose, Section } from "@/components/ui/primitives";
-import { copyFor, getLocale } from "@/lib/locale";
+import { Card, H2, H3, PageHero, Prose, Section } from "@/components/ui/primitives";
+import { getLocale } from "@/lib/locale";
 import { PAGES } from "@/content/copy";
 
 // The sign-in form is shown with its fields and buttons, but it cannot submit: the account service
@@ -8,7 +9,6 @@ import { PAGES } from "@/content/copy";
 // The student menu is shown as locked until a student signs in (upgrade spec, section 7).
 export default async function MySpacePage() {
   const locale = await getLocale();
-  const t = copyFor(locale);
   const p = PAGES.myspace[locale];
 
   return (
@@ -35,8 +35,14 @@ export default async function MySpacePage() {
                 <button type="button" disabled className="rounded-lg px-3 py-3 text-sm font-semibold text-teal-800 underline opacity-60">{p.forgot}</button>
               </div>
             </form>
-            <div className="mt-8">
-              <ImageSlot label={p.dashboardImage} pendingLabel={t.pendingImage.label} pendingText={t.pendingImage.text} className="min-h-48" />
+            <div className="relative mt-8 aspect-4/3 overflow-hidden rounded-2xl bg-slate-100">
+              <Image
+                src="/media/Student_dashboard_preview.jpg"
+                alt={p.dashboardImage}
+                fill
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                className="object-cover object-top"
+              />
             </div>
           </div>
 

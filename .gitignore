@@ -22,4 +22,7 @@ next-env.d.ts
 !/public/media/Student_practicing_English_with_headphones.png
 !/public/media/Interactive_avatar_conversation_preview.png
 !/public/media/High_school_or_technical_institute_students_in_a_computer_lab.png
+!/public/media/Contact_us_student_support.jpg
+!/public/media/Student_dashboard_preview.jpg
+!/public/media/Student_support_editorial.jpg
 .gstack/

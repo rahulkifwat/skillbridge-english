@@ -1,6 +1,6 @@
 import Image from "next/image";
 import PartnerForm from "@/components/forms/PartnerForm";
-import { H2, H3, PendingAction, Section } from "@/components/ui/primitives";
+import { H2, H3, Section } from "@/components/ui/primitives";
 import { getLocale } from "@/lib/locale";
 import { PAGES } from "@/content/copy";
 
@@ -16,12 +16,18 @@ export default async function PartnersPage() {
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{p.title}</h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">{p.intro}</p>
             <div className="mt-8">
-              <PendingAction label={p.brochure} note={p.brochurePending} />
+              <a
+                href="/SkillBridge_Institutional_Brochure.pdf"
+                download
+                className="inline-flex w-full items-center justify-center rounded-lg bg-white px-5 py-3 text-sm font-semibold text-ink hover:bg-slate-100 sm:w-auto"
+              >
+                {p.brochure}
+              </a>
             </div>
           </div>
           <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-white/5">
             <Image
-              src="/media/High_school_or_technical_institute_students_in_a_computer_lab.png"
+              src="/media/Student_support_editorial.jpg"
               alt={p.heroImage}
               fill
               sizes="(min-width: 1024px) 40vw, 100vw"

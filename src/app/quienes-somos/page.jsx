@@ -1,10 +1,9 @@
-import { ButtonLink, Card, H2, H3, ImageSlot, PageHero, Prose, Section } from "@/components/ui/primitives";
-import { copyFor, getLocale } from "@/lib/locale";
+import { ButtonLink, H2, H3, PageHero, Prose, Section } from "@/components/ui/primitives";
+import { getLocale } from "@/lib/locale";
 import { PAGES } from "@/content/copy";
 
 export default async function AboutPage() {
   const locale = await getLocale();
-  const t = copyFor(locale);
   const p = PAGES.about[locale];
 
   return (
@@ -27,20 +26,10 @@ export default async function AboutPage() {
       </Section>
 
       <Section tone="soft">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-start">
-          <ImageSlot
-            label={p.portrait}
-            pendingLabel={t.pendingPhoto.label}
-            pendingText={t.pendingPhoto.text}
-            className="min-h-72"
-          />
-          <div>
-            <H2>{p.directorTitle}</H2>
-            <Prose>{p.director}</Prose>
-            <Card className="mt-6">
-              <p className="text-base leading-relaxed text-slate-700">{p.bioPending}</p>
-            </Card>
-          </div>
+        <div className="max-w-3xl">
+          <H2>{p.directorTitle}</H2>
+          <H3>{p.directorName}</H3>
+          <Prose>{p.director}</Prose>
         </div>
         <div className="mt-10 flex flex-wrap gap-3">
           <ButtonLink href="/evaluacion-de-ingreso">{p.ctaPlacement}</ButtonLink>

@@ -112,12 +112,13 @@ export const SOUND_ROUNDS = [
 ];
 
 // Module 04 part B: five vowel pairs from the interactive spec.
+// `say` is the English pair Maya models, read in order by the browser voice (en-US).
 export const RECORD_PAIRS = [
-  { vowel: "A", first: "apple (manzana)", second: "grape (uva)" },
-  { vowel: "E", first: "pen (bolígrafo)", second: "tree (árbol)" },
-  { vowel: "I", first: "ticket (boleto)", second: "time (tiempo)" },
-  { vowel: "O", first: "hot (caliente)", second: "open (abrir)" },
-  { vowel: "U", first: "bus (autobús)", second: "unit (unidad)" },
+  { vowel: "A", first: "apple (manzana)", second: "grape (uva)", say: ["apple", "grape"] },
+  { vowel: "E", first: "pen (bolígrafo)", second: "tree (árbol)", say: ["pen", "tree"] },
+  { vowel: "I", first: "ticket (boleto)", second: "time (tiempo)", say: ["ticket", "time"] },
+  { vowel: "O", first: "hot (caliente)", second: "open (abrir)", say: ["hot", "open"] },
+  { vowel: "U", first: "bus (autobús)", second: "unit (unidad)", say: ["bus", "unit"] },
 ];
 
 // The full spec also lists sport / yes / yellow for recording practice.
@@ -125,7 +126,7 @@ export const RECORD_KEYWORDS = { label: "Palabras clave", words: "sport / yes / 
 
 // All recording rows, in the order the full spec gives.
 export const RECORD_ROWS = [
-  ...RECORD_PAIRS.map((pair) => ({ id: `vowel-${pair.vowel}`, label: pair.vowel, first: pair.first, second: pair.second })),
+  ...RECORD_PAIRS.map((pair) => ({ id: `vowel-${pair.vowel}`, label: pair.vowel, first: pair.first, second: pair.second, say: pair.say })),
   { id: "keywords", label: RECORD_KEYWORDS.label, first: RECORD_KEYWORDS.words, second: null },
 ];
 
