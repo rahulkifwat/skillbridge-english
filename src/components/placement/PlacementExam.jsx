@@ -1,7 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import SpeakingInterview from "@/components/placement/SpeakingInterview";
+import { isValidEmail } from "@/lib/api";
+import { attemptStatus, createAttempt, finalizeAttempt, PlacementApiError, uploadRecording } from "@/lib/placementApi";
+import { clearSession, readSession, writeSession } from "@/lib/placementSession";
 import {
   NEUTRAL_CLOSING,
   SECTION_01,
@@ -163,7 +166,7 @@ function ListeningPanel({ scripts, notes, setNotes }) {
   );
 }
 
-function WritingPage({ writing, setWriting, onContinue }) {
+function WritingPage({ writing, setWriting, onContinue, busy, error }) {
   return (
     <div className="space-y-8">
       <div>
@@ -197,29 +200,218 @@ function WritingPage({ writing, setWriting, onContinue }) {
           </div>
         );
       })}
-      <button type="button" onClick={onContinue} className={PRIMARY}>Continuar / Continue</button>
+      <button type="button" onClick={onContinue} disabled={busy} className={PRIMARY}>
+        {busy ? "Preparando la entrevista… / Preparing the interview…" : "Continuar / Continue"}
+      </button>
+      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
     </div>
   );
 }
 
+// Messages are bilingual and never show the server's internal error text to the learner.
+const SEND_FAILED =
+  "No pudimos completar el envío. Revisa tu conexión y vuelve a intentarlo. / We could not complete the submission. Check your connection and try again.";
+const SESSION_EXPIRED =
+  "Tu sesión de evaluación ya no es válida. Tus respuestas se conservan; continúa para iniciar la expresión oral de nuevo. / Your assessment session is no longer valid. Your answers are kept; continue to start the speaking section again.";
+
+const noopSubscribe = () => () => {};
+const onClient = () => true;
+const onServer = () => false;
+
+function isSessionError(caught) {
+  return caught instanceof PlacementApiError && (caught.status === 401 || caught.status === 404);
+}
+
+// Rate-limit messages come from the server in both languages, so they are safe to show as they are.
+function errorMessage(caught) {
+  if (caught instanceof PlacementApiError && caught.status === 429) return caught.message;
+  return SEND_FAILED;
+}
+
+// Restores the saved draft. Runs on the client only, after hydration (see the hydration gate below).
+function initialDraft() {
+  const saved = readSession();
+  return {
+    step: saved?.step ?? "intro",
+    intake: saved?.intake ?? { name: "", email: "" },
+    answers: saved?.answers ?? {},
+    notes: saved?.notes ?? "",
+    writing: saved?.writing ?? { A: "", B: "" },
+    attempt: saved?.attempt ?? null,
+  };
+}
+
 export default function PlacementExam() {
-  const [step, setStep] = useState("intro");
-  const [answers, setAnswers] = useState({});
-  const [notes, setNotes] = useState("");
-  const [writing, setWritingState] = useState({ A: "", B: "" });
+  // false during server render and hydration, true afterwards. Storage is read only after that, so the
+  // markup matches the server's and a refresh does not cause a hydration mismatch.
+  const hydrated = useSyncExternalStore(noopSubscribe, onClient, onServer);
+  const [draft] = useState(initialDraft);
+
+  const [step, setStep] = useState(draft.step);
+  const [intake, setIntake] = useState(draft.intake);
+  const [intakeError, setIntakeError] = useState(null);
+  const [answers, setAnswers] = useState(draft.answers);
+  const [notes, setNotes] = useState(draft.notes);
+  const [writing, setWritingState] = useState(draft.writing);
+  const [attempt, setAttempt] = useState(draft.attempt); // { id, token }. Kept in sessionStorage for this tab only.
+  const [savedTurns, setSavedTurns] = useState([]);
+  const [restoringSpeaking, setRestoringSpeaking] = useState(draft.step === "s6" && Boolean(draft.attempt));
+  const [speakingLog, setSpeakingLog] = useState([]);
+  const [submitState, setSubmitState] = useState("idle"); // idle | starting | sending | error
+  const [submitMessage, setSubmitMessage] = useState(null);
+  const [notice, setNotice] = useState(null);
 
   const setAnswer = (n, letter) => setAnswers((a) => ({ ...a, [n]: letter }));
   const setWriting = (key, value) => setWritingState((w) => ({ ...w, [key]: value }));
   const next = (current) => setStep(STEPS[STEPS.indexOf(current) + 1]);
 
+  // Keep the draft in sessionStorage. Only the whitelisted fields are written (see placementSession.js).
+  useEffect(() => {
+    if (!hydrated) return;
+    if (step === "done") {
+      clearSession();
+      return;
+    }
+    writeSession({ step, intake, answers, notes, writing, attempt });
+  }, [hydrated, step, intake, answers, notes, writing, attempt]);
+
+  // After a refresh in Section 06: learn which turns the server already holds. Invalid or expired attempts
+  // are dropped, and the learner returns to Section 05 with their answers kept.
+  useEffect(() => {
+    if (!hydrated || step !== "s6" || !attempt) return undefined;
+    let active = true;
+    attemptStatus(attempt.id, attempt.token)
+      .then((data) => {
+        if (!active) return;
+        if (data.status === "complete") {
+          setStep("done");
+          return;
+        }
+        setSavedTurns((data.uploaded || []).map((u) => `${u.part}${u.turn}`));
+        setRestoringSpeaking(false);
+      })
+      .catch((caught) => {
+        if (!active) return;
+        if (isSessionError(caught)) {
+          setAttempt(null);
+          setStep("s5");
+          setNotice(SESSION_EXPIRED);
+        } else {
+          setSubmitMessage(SEND_FAILED);
+        }
+        setRestoringSpeaking(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [hydrated, step, attempt]);
+
+  function startExam() {
+    if (intake.name.trim().length < 2) {
+      setIntakeError("Escribe tu nombre completo. / Enter your full name.");
+      return;
+    }
+    if (!isValidEmail(intake.email)) {
+      setIntakeError("Escribe un correo válido. / Enter a valid email address.");
+      return;
+    }
+    setIntakeError(null);
+    next("intro");
+  }
+
+  // Creates the attempt on the server before the speaking section. The server grades 01–04 at this point.
+  // Recordings can only be uploaded to an attempt that exists, so this must succeed first.
+  async function beginSpeaking() {
+    setSubmitState("starting");
+    setSubmitMessage(null);
+    setNotice(null);
+    try {
+      const created = await createAttempt({
+        answers,
+        writing,
+        notes,
+        name: intake.name.trim(),
+        email: intake.email.trim(),
+        locale: "es",
+      });
+      setSavedTurns([]);
+      setRestoringSpeaking(false);
+      setAttempt({ id: created.id, token: created.token });
+      setSubmitState("idle");
+      setStep("s6");
+    } catch (caught) {
+      setSubmitState("error");
+      setSubmitMessage(errorMessage(caught));
+    }
+  }
+
+  // Uploads one answer. The turn is marked saved only after the server confirms it.
+  async function saveClip(clip) {
+    await uploadRecording({ id: attempt.id, token: attempt.token, ...clip });
+    setSavedTurns((turns) => [...turns, `${clip.part}${clip.turn}`]);
+  }
+
+  // Closes the attempt once every answered turn has its recording. The server rejects it if one is missing.
+  async function finishSpeaking(log) {
+    setSpeakingLog(log);
+    setSubmitState("sending");
+    setSubmitMessage(null);
+    try {
+      await finalizeAttempt(attempt.id, attempt.token, log);
+      clearSession();
+      setSubmitState("idle");
+      setStep("done");
+    } catch (caught) {
+      setSubmitState("error");
+      setSubmitMessage(isSessionError(caught) ? SESSION_EXPIRED : errorMessage(caught));
+    }
+  }
+
+  // Wait for the browser to be ready before rendering anything that depends on the saved draft.
+  if (!hydrated) {
+    return <p className="text-sm text-slate-600">Cargando… / Loading…</p>;
+  }
+
   if (step === "intro") {
     return (
-      <div className="space-y-6">
+      <form
+        className="space-y-6"
+        noValidate
+        onSubmit={(event) => {
+          event.preventDefault();
+          startExam();
+        }}
+      >
         <p className="text-base text-slate-700">
           Esta evaluación tiene seis secciones. Las secciones 01–04 son de opción múltiple. La 05 es escritura y la 06 es una entrevista oral con Alex. Responde lo que puedas. / This assessment has six sections. Sections 01–04 are multiple choice. Section 05 is writing, and Section 06 is an oral interview with Alex. Answer as much as you can.
         </p>
-        <button type="button" onClick={() => next("intro")} className={PRIMARY}>Comenzar / Start</button>
-      </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="block space-y-1">
+            <span className="text-sm font-semibold text-ink">Nombre completo / Full name</span>
+            <input
+              type="text"
+              autoComplete="name"
+              value={intake.name}
+              onChange={(e) => setIntake((i) => ({ ...i, name: e.target.value }))}
+              className="w-full rounded-lg border border-slate-300 bg-white p-3 text-base"
+              required
+            />
+          </label>
+          <label className="block space-y-1">
+            <span className="text-sm font-semibold text-ink">Correo electrónico / Email</span>
+            <input
+              type="email"
+              autoComplete="email"
+              value={intake.email}
+              onChange={(e) => setIntake((i) => ({ ...i, email: e.target.value }))}
+              className="w-full rounded-lg border border-slate-300 bg-white p-3 text-base"
+              required
+            />
+          </label>
+        </div>
+        {intakeError && <p role="alert" className="text-sm text-red-700">{intakeError}</p>}
+        <button type="submit" className={PRIMARY}>Comenzar / Start</button>
+      </form>
     );
   }
 
@@ -260,15 +452,41 @@ export default function PlacementExam() {
 
   if (step === "s5") {
     return (
-      <WritingPage writing={writing} setWriting={setWriting} onContinue={() => next("s5")} />
+      <WritingPage
+        writing={writing}
+        setWriting={setWriting}
+        onContinue={beginSpeaking}
+        busy={submitState === "starting"}
+        error={submitState === "error" ? submitMessage : notice}
+      />
     );
   }
 
   if (step === "s6") {
+    if (restoringSpeaking) {
+      return <p className="text-sm text-slate-600">Recuperando tu sesión… / Restoring your session…</p>;
+    }
     return (
       <div className="space-y-6">
         <p className="text-sm font-semibold text-teal-800">{STEP_LABEL.s6} · 30 pts</p>
-        <SpeakingInterview onDone={() => setStep("done")} />
+        <SpeakingInterview
+          savedTurns={savedTurns}
+          onSaveClip={saveClip}
+          onDone={finishSpeaking}
+        />
+        {submitState === "sending" && (
+          <p role="status" className="text-sm text-slate-700">Enviando tu evaluación… / Sending your assessment…</p>
+        )}
+        {submitState === "error" && (
+          <div className="space-y-3">
+            <p role="alert" className="text-sm text-red-700">{submitMessage}</p>
+            {submitMessage !== SESSION_EXPIRED && (
+              <button type="button" onClick={() => finishSpeaking(speakingLog)} className={PRIMARY}>
+                Reintentar / Try again
+              </button>
+            )}
+          </div>
+        )}
       </div>
     );
   }

@@ -5,24 +5,14 @@ import {
   MCQ_SECTIONS,
   countWords,
   rubricScore,
-  scoreAuto,
-  scoreSection,
   startingUnit,
   wordStatus,
   SECTION_01,
   SECTION_03,
 } from "./placementExam.js";
 
-// Answer key as letters, built from the content so the test checks the scoring, not a copy of the data.
-function keyAnswers() {
-  const answers = {};
-  for (const section of MCQ_SECTIONS) for (const q of section.items) answers[q.n] = q.key;
-  return answers;
-}
-
 test("the four auto-graded sections total 40 points", () => {
   assert.equal(AUTO_MAX, 40);
-  assert.deepEqual(scoreAuto(keyAnswers()), { points: 40, max: 40 });
 });
 
 test("sections have the items and point values from the spec", () => {
@@ -32,20 +22,13 @@ test("sections have the items and point values from the spec", () => {
   assert.equal(SECTION_03.pointsEach, 2);
 });
 
-test("a blank or wrong answer scores zero for that item", () => {
-  const answers = keyAnswers();
-  delete answers[1];
-  answers[2] = "C";
-  const result = scoreSection(SECTION_01, answers);
-  assert.equal(result.correct, 8);
-  assert.equal(result.points, 8);
-});
-
-test("reading and listening items are worth two points each", () => {
-  const answers = keyAnswers();
-  answers[21] = "A";
-  const result = scoreSection(SECTION_03, answers);
-  assert.equal(result.points, 8);
+test("answer keys never ship to the browser: items carry no key field", () => {
+  for (const section of MCQ_SECTIONS) {
+    for (const q of section.items) {
+      assert.equal("key" in q, false, `item ${q.n} must not carry an answer key`);
+      assert.ok(q.options.length === 3, `item ${q.n} needs three options`);
+    }
+  }
 });
 
 test("rubric: five criteria 0–3, summed, doubled to /30", () => {

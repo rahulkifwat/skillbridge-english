@@ -5,8 +5,8 @@
 export const AUTO_MAX = 40;
 export const HUMAN_MAX = 60;
 
-// Items are 1-based. `key` is the letter of the correct option (A, B or C).
-const item = (n, prompt, options, key) => ({ n, prompt, options, key });
+// Items are 1-based. Answer keys are not in this file: the server grades sections 01–04 (see backend placementAnswerKeys).
+const item = (n, prompt, options) => ({ n, prompt, options });
 
 export const SECTION_01 = {
   id: "01",
@@ -14,16 +14,16 @@ export const SECTION_01 = {
   pointsEach: 1,
   instruction: "Elige la mejor opción (A, B o C) para cada oración. / Choose the best option (A, B, or C) for each sentence.",
   items: [
-    item(1, "My name ___ Ana.", ["am", "is", "are"], "B"),
-    item(2, "Leo and I ___ in Bogotá.", ["live", "lives", "living"], "A"),
-    item(3, "___ your sister work here?", ["Do", "Is", "Does"], "C"),
-    item(4, "We ___ the bus yesterday.", ["miss", "missed", "missing"], "B"),
-    item(5, "When the lights went out, I ___ dinner.", ["was cooking", "cooked", "cook"], "A"),
-    item(6, "Marta has worked here ___ 2022.", ["for", "from", "since"], "C"),
-    item(7, "If I had more time, I ___ another course.", ["will take", "would take", "took"], "B"),
-    item(8, "By the time we arrived, the last train ___.", ["had left", "has left", "leaves"], "A"),
-    item(9, "Had I seen the notice, I ___ earlier.", ["will arrive", "would arrive", "would have arrived"], "C"),
-    item(10, "Rarely ___ such a clear explanation.", ["I have heard", "have I heard", "I heard"], "B"),
+    item(1, "My name ___ Ana.", ["am", "is", "are"]),
+    item(2, "Leo and I ___ in Bogotá.", ["live", "lives", "living"]),
+    item(3, "___ your sister work here?", ["Do", "Is", "Does"]),
+    item(4, "We ___ the bus yesterday.", ["miss", "missed", "missing"]),
+    item(5, "When the lights went out, I ___ dinner.", ["was cooking", "cooked", "cook"]),
+    item(6, "Marta has worked here ___ 2022.", ["for", "from", "since"]),
+    item(7, "If I had more time, I ___ another course.", ["will take", "would take", "took"]),
+    item(8, "By the time we arrived, the last train ___.", ["had left", "has left", "leaves"]),
+    item(9, "Had I seen the notice, I ___ earlier.", ["will arrive", "would arrive", "would have arrived"]),
+    item(10, "Rarely ___ such a clear explanation.", ["I have heard", "have I heard", "I heard"]),
   ],
 };
 
@@ -33,16 +33,16 @@ export const SECTION_02 = {
   pointsEach: 1,
   instruction: "Elige la mejor opción (A, B o C) para cada oración. / Choose the best option (A, B, or C) for each sentence.",
   items: [
-    item(11, "I am thirsty. Can I have some ___?", ["water", "paper", "weather"], "A"),
-    item(12, "Please ___ your name on this line.", ["drive", "open", "write"], "C"),
-    item(13, "The bus is full. There are no empty ___.", ["tickets", "seats", "windows"], "B"),
-    item(14, "Keep the ___ as proof of payment.", ["receipt", "recipe", "refund"], "A"),
-    item(15, "We need more time. Can we ___ the meeting until Friday?", ["cancel", "attend", "postpone"], "C"),
-    item(16, "The two dates are different. Please ___ which one is correct.", ["guess", "confirm", "ignore"], "B"),
-    item(17, "We have only $20 left. Our budget is ___.", ["limited", "endless", "careless"], "A"),
-    item(18, "The figures are preliminary. They may ___.", ["vanish", "remain fixed", "change"], "C"),
-    item(19, "The new policy had an unintended consequence. The result was ___.", ["planned", "unexpected", "required"], "B"),
-    item(20, "Her approval was contingent on funding. It ___ funding.", ["depended on", "replaced", "rejected"], "A"),
+    item(11, "I am thirsty. Can I have some ___?", ["water", "paper", "weather"]),
+    item(12, "Please ___ your name on this line.", ["drive", "open", "write"]),
+    item(13, "The bus is full. There are no empty ___.", ["tickets", "seats", "windows"]),
+    item(14, "Keep the ___ as proof of payment.", ["receipt", "recipe", "refund"]),
+    item(15, "We need more time. Can we ___ the meeting until Friday?", ["cancel", "attend", "postpone"]),
+    item(16, "The two dates are different. Please ___ which one is correct.", ["guess", "confirm", "ignore"]),
+    item(17, "We have only $20 left. Our budget is ___.", ["limited", "endless", "careless"]),
+    item(18, "The figures are preliminary. They may ___.", ["vanish", "remain fixed", "change"]),
+    item(19, "The new policy had an unintended consequence. The result was ___.", ["planned", "unexpected", "required"]),
+    item(20, "Her approval was contingent on funding. It ___ funding.", ["depended on", "replaced", "rejected"]),
   ],
 };
 
@@ -66,11 +66,11 @@ export const SECTION_03 = {
     },
   ],
   items: [
-    item(21, "Where is class this Saturday?", ["At the library", "At the café", "Online"], "B"),
-    item(22, "What should students bring?", ["A worksheet", "A notebook", "A pencil"], "C"),
-    item(23, "How much shorter was the average wait?", ["8 minutes", "12 minutes", "20 minutes"], "A"),
-    item(24, "Why is the effect of opening earlier unclear?", ["Fewer people visited in May.", "Staffing also changed.", "Tuesdays were holidays."], "B"),
-    item(25, "What would the next trial help the manager compare?", ["Two different months", "One employee against two", "Two opening times with equal staffing"], "C"),
+    item(21, "Where is class this Saturday?", ["At the library", "At the café", "Online"]),
+    item(22, "What should students bring?", ["A worksheet", "A notebook", "A pencil"]),
+    item(23, "How much shorter was the average wait?", ["8 minutes", "12 minutes", "20 minutes"]),
+    item(24, "Why is the effect of opening earlier unclear?", ["Fewer people visited in May.", "Staffing also changed.", "Tuesdays were holidays."]),
+    item(25, "What would the next trial help the manager compare?", ["Two different months", "One employee against two", "Two opening times with equal staffing"]),
   ],
 };
 
@@ -95,11 +95,11 @@ export const SECTION_04 = {
     },
   ],
   items: [
-    item(26, "What day is the new appointment?", ["Thursday", "Tuesday", "Friday"], "A"),
-    item(27, "What should the visitor bring?", ["A photo", "An ID card", "A letter"], "B"),
-    item(28, "What should the visitor do if the new time works?", ["Call back", "Send an email", "Do nothing"], "C"),
-    item(29, "Why does the speaker hesitate to order more boxes?", ["Prices rose.", "Last week was unusual.", "The shelves are full."], "B"),
-    item(30, "What would make the speaker place another order?", ["High sales on two more days", "A new discount", "A late delivery"], "A"),
+    item(26, "What day is the new appointment?", ["Thursday", "Tuesday", "Friday"]),
+    item(27, "What should the visitor bring?", ["A photo", "An ID card", "A letter"]),
+    item(28, "What should the visitor do if the new time works?", ["Call back", "Send an email", "Do nothing"]),
+    item(29, "Why does the speaker hesitate to order more boxes?", ["Prices rose.", "Last week was unusual.", "The shelves are full."]),
+    item(30, "What would make the speaker place another order?", ["High sales on two more days", "A new discount", "A late delivery"]),
   ],
 };
 
@@ -164,23 +164,6 @@ export const STARTING_UNITS = [
   { min: 65, max: 84, cefr: "B2", unit: 19, title: "Ideas, evidence, and media" },
   { min: 85, max: 100, cefr: "C1 prep", unit: 23, title: "Advanced argument and synthesis" },
 ];
-
-// Counts the items the student answered correctly and returns the points for one section.
-export function scoreSection(section, answers) {
-  const correct = section.items.filter((q) => answers[q.n] === q.key).length;
-  return { correct, points: correct * section.pointsEach, max: section.items.length * section.pointsEach };
-}
-
-// Auto-graded total for sections 01–04 (max 40).
-export function scoreAuto(answers) {
-  return MCQ_SECTIONS.reduce(
-    (sum, section) => {
-      const result = scoreSection(section, answers);
-      return { points: sum.points + result.points, max: sum.max + result.max };
-    },
-    { points: 0, max: 0 },
-  );
-}
 
 // Rubric: five criteria rated 0–3, summed (/15), times two (/30).
 export function rubricScore(ratings) {

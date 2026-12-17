@@ -14,26 +14,30 @@ const DANGER = `${BTN} bg-red-600 text-white hover:bg-red-700`;
 const MAX_RECORD_SECONDS = [120, 180, 180];
 
 // Section 06, "Alex". Alex's turns are spoken with the browser voice. The learner answers into MediaRecorder.
-// Recordings stay in this browser. Nothing is uploaded and nothing is scored here.
-// Not built yet: the Part B branches (no request, neither time works, unclear choice, incorrect confirmation)
-// and the Part C alternative follow-ups. The standard path is used for every learner.
-export default function SpeakingInterview({ onDone }) {
+// Each answer is uploaded (onSaveClip) before the learner can move on. If the upload fails, the learner stays on
+// the same turn with the recording kept, and can retry. Branches are recorded by the evaluator, not here.
+// The standard path is used for every learner.
+// savedTurns: turns the server already holds (after a refresh). Those turns can be passed without re-recording.
+export default function SpeakingInterview({ onDone, onSaveClip, savedTurns = [] }) {
   const [partIndex, setPartIndex] = useState(0);
   const [turnIndex, setTurnIndex] = useState(0);
   const [phase, setPhase] = useState("micCheck"); // micCheck | alex | ready | recording | recorded
   const [micMessage, setMicMessage] = useState(null);
   const [error, setError] = useState(null);
+  const [saving, setSaving] = useState(false);
   const [log, setLog] = useState([]); // { part, turn, skipped, repeated }
   const [repeats, setRepeats] = useState(0);
   const [clip, setClip] = useState(null);
   const recorderRef = useRef(null);
   const streamRef = useRef(null);
   const clipRef = useRef(null);
+  const blobRef = useRef(null);
   const runRef = useRef(0);
   const capRef = useRef(null);
 
   const part = SPEAKING_PARTS[partIndex];
   const turnText = part?.turns[turnIndex];
+  const alreadySaved = part ? new Set(savedTurns).has(`${part.id}${turnIndex + 1}`) : false;
 
   useEffect(() => {
     return () => {
@@ -99,7 +103,9 @@ export default function SpeakingInterview({ onDone }) {
       stream.getTracks().forEach((track) => track.stop());
       streamRef.current = null;
       if (clipRef.current) URL.revokeObjectURL(clipRef.current);
-      clipRef.current = URL.createObjectURL(new Blob(chunks, { type: recorder.mimeType || "audio/webm" }));
+      const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
+      blobRef.current = blob;
+      clipRef.current = URL.createObjectURL(blob);
       setClip(clipRef.current);
       setPhase("recorded");
     };
@@ -118,8 +124,35 @@ export default function SpeakingInterview({ onDone }) {
   function reRecord() {
     if (clipRef.current) URL.revokeObjectURL(clipRef.current);
     clipRef.current = null;
+    blobRef.current = null;
     setClip(null);
     setPhase("ready");
+  }
+
+  // Uploads the answer for this turn, then advances. On failure the recording stays and the learner can retry.
+  async function saveAndAdvance() {
+    setError(null);
+    if (alreadySaved) {
+      advance({ skipped: false });
+      return;
+    }
+    const blob = blobRef.current;
+    if (!blob || blob.size === 0) {
+      setError("La grabación está vacía. Grábala de nuevo. / The recording is empty. Please record it again.");
+      return;
+    }
+    if (onSaveClip) {
+      setSaving(true);
+      try {
+        await onSaveClip({ part: part.id, turn: turnIndex + 1, blob, fileName: `${part.id}${turnIndex + 1}.webm` });
+      } catch {
+        setSaving(false);
+        setError("No pudimos guardar tu respuesta. Revisa tu conexión y vuelve a intentarlo. / We could not save your answer. Check your connection and try again.");
+        return;
+      }
+      setSaving(false);
+    }
+    advance({ skipped: false });
   }
 
   function repeatTurn() {
@@ -136,6 +169,7 @@ export default function SpeakingInterview({ onDone }) {
     setClip(null);
     if (clipRef.current) URL.revokeObjectURL(clipRef.current);
     clipRef.current = null;
+    blobRef.current = null;
 
     const lastTurn = turnIndex >= part.turns.length - 1;
     if (!lastTurn) {
@@ -145,6 +179,7 @@ export default function SpeakingInterview({ onDone }) {
     }
     const lastPart = partIndex >= SPEAKING_PARTS.length - 1;
     if (lastPart) {
+      setPhase("done");
       onDone(nextLog);
       return;
     }
@@ -152,6 +187,9 @@ export default function SpeakingInterview({ onDone }) {
     setTurnIndex(0);
     setPhase("alex");
   }
+
+  // After the last turn the parent shows the submission status.
+  if (phase === "done") return null;
 
   if (phase === "micCheck") {
     return (
@@ -178,7 +216,13 @@ export default function SpeakingInterview({ onDone }) {
         </p>
       </div>
 
-      {phase === "ready" && (
+      {phase === "ready" && alreadySaved && (
+        <div className="space-y-3">
+          <p className="text-sm text-emerald-800">Esta respuesta ya está guardada. / This answer is already saved.</p>
+          <button type="button" onClick={saveAndAdvance} className={PRIMARY}>Siguiente / Next</button>
+        </div>
+      )}
+      {phase === "ready" && !alreadySaved && (
         <div className="flex flex-wrap gap-3">
           <button type="button" onClick={startRecording} className={DANGER}>● Responder / Answer</button>
           {repeats === 0 && <button type="button" onClick={repeatTurn} className={OUTLINE}>Repetir / Repeat</button>}
@@ -191,8 +235,10 @@ export default function SpeakingInterview({ onDone }) {
       {phase === "recorded" && (
         <div className="flex flex-wrap items-center gap-3">
           {clip && <audio controls src={clip} aria-label={`Respuesta del turno ${turnIndex + 1}`} className="h-10 max-w-full" />}
-          <button type="button" onClick={reRecord} className={OUTLINE}>Grabar de nuevo / Re-record</button>
-          <button type="button" onClick={() => advance({ skipped: false })} className={PRIMARY}>Siguiente / Next</button>
+          <button type="button" onClick={reRecord} disabled={saving} className={OUTLINE}>Grabar de nuevo / Re-record</button>
+          <button type="button" onClick={saveAndAdvance} disabled={saving} className={PRIMARY}>
+            {saving ? "Guardando… / Saving…" : "Siguiente / Next"}
+          </button>
         </div>
       )}
       {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
