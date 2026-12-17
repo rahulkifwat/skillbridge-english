@@ -19,6 +19,7 @@ export default async function PlacementPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/mi-espacio">{p.cta}</ButtonLink>
               <ButtonLink href="/evaluacion-de-ingreso/pantallas" variant="outline">{p.screensLink}</ButtonLink>
+              <ButtonLink href="/evaluacion-de-ingreso/examen" variant="outline">Comenzar la evaluación / Start the assessment</ButtonLink>
             </div>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white/5">
