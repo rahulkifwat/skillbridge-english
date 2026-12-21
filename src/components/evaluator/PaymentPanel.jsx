@@ -17,8 +17,9 @@ function formatDate(value) {
   return new Date(value).toLocaleString("es-CO", { dateStyle: "medium", timeStyle: "short" });
 }
 
-// The academy confirms the transfer itself and records it here. It does not affect the review or the result.
-export default function PaymentPanel({ submission }) {
+// The academy confirms the transfer itself and records it here. It does not change the review.
+// holdsResult: the student sees the result only once the payment is recorded.
+export default function PaymentPanel({ submission, holdsResult }) {
   const [payment, setPayment] = useState(submission.payment || null);
   const [history, setHistory] = useState(submission.paymentHistory || []);
   const [method, setMethod] = useState("");
@@ -60,6 +61,10 @@ export default function PaymentPanel({ submission }) {
         <span className={payment ? "text-emerald-800" : "text-amber-800"}>{payment ? "recibido / received" : "pendiente / pending"}</span>
       </h2>
 
+      {!payment && holdsResult && (
+        <p className="text-sm text-slate-700">El estudiante verá su resultado cuando registres el pago. / The student will see the result once you record the payment.</p>
+      )}
+
       {payment ? (
         <>
           <p className="text-sm text-slate-700">
@@ -68,7 +73,7 @@ export default function PaymentPanel({ submission }) {
           </p>
           {confirming ? (
             <div className="flex flex-wrap items-center gap-3">
-              <p className="text-sm text-ink">¿Quitar este pago? / Remove this payment?</p>
+              <p className="text-sm text-ink">¿Quitar este pago?{holdsResult && " El estudiante dejará de ver su resultado."} / Remove this payment?{holdsResult && " The student will no longer see the result."}</p>
               <button type="button" disabled={busy} onClick={() => send({ paid: false })} className="rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">Sí, quitar / Yes, remove</button>
               <button type="button" onClick={() => setConfirming(false)} className="text-sm font-semibold text-teal-800 underline">Cancelar / Cancel</button>
             </div>

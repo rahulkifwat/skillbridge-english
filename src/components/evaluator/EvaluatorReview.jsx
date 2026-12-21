@@ -204,7 +204,7 @@ export default function EvaluatorReview({ id }) {
         </span>
       </header>
 
-      <PaymentPanel submission={submission} />
+      <PaymentPanel submission={submission} holdsResult={data.holdUnpaidResults && (!isFinal || submission.paymentRequired)} />
 
       {isFinal && result && (
         <section className={PANEL} aria-label="Resultado final">

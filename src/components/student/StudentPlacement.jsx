@@ -15,13 +15,14 @@ function formatDate(value, locale) {
 }
 
 function statusLine(item, t) {
+  if (item.resultHeld) return t("Tu resultado está listo", "Your result is ready");
   if (item.reviewStatus === "final") return t("Resultado final", "Final result");
   if (item.status === "complete") return t("En revisión por un evaluador", "Under review by an evaluator");
   return t("Evaluación sin terminar", "Assessment not finished");
 }
 
 function AttemptCard({ item, t, locale }) {
-  const isFinal = item.reviewStatus === "final";
+  const isFinal = item.reviewStatus === "final" && !item.resultHeld;
   return (
     <li className="space-y-3 rounded-xl border border-slate-200 bg-white p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -58,6 +59,10 @@ function AttemptCard({ item, t, locale }) {
             ? t("Los COP 50.000 de tu evaluación se abonan al 100 % a tu primer mes de estudio.", "Your COP 50,000 assessment fee is credited 100% toward your first month of study.")
             : t("Los COP 50.000 cubren tu evaluación oral y la revisión académica. Tu mensualidad inicia al matricularte en la unidad asignada.", "The COP 50,000 fee covers your speaking evaluation and academic review. Regular monthly tuition begins when you enroll in your assigned unit.")}
         </p>
+      )}
+
+      {item.resultHeld && (
+        <p className="text-base text-slate-700">{t("Lo verás aquí cuando la academia confirme tu pago.", "You will see it here once the academy confirms your payment.")}</p>
       )}
 
       {item.status === "complete" && (
