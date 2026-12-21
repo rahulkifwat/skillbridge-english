@@ -167,7 +167,19 @@ export default function UnitLesson({ unit, lesson, nextId, locale }) {
               <summary className="cursor-pointer text-sm font-semibold text-ink">
                 {teacher.name} · {teacher.focus}
               </summary>
-              <p className="mt-3 text-base leading-relaxed text-slate-700">{teacher.text}</p>
+              {teacher.text && <p className="mt-3 text-base leading-relaxed text-slate-700">{teacher.text}</p>}
+              {teacher.textEs && <p lang="es" className="mt-2 text-base leading-relaxed text-slate-700">{teacher.textEs}</p>}
+              {teacher.example && <p lang="en" className="mt-2 text-base font-semibold text-ink">{teacher.example}</p>}
+              {teacher.words && (
+                <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-4">
+                  {teacher.words.map(([word, meaning]) => (
+                    <div key={word}>
+                      <dt lang="en" className="text-base font-semibold text-ink">{word}</dt>
+                      <dd lang="es" className="text-sm text-slate-600">{meaning}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
               {teacher.practice?.map((practice) => <TeacherPractice key={practice.kind} practice={practice} t={t} />)}
             </details>
           ))}
@@ -235,6 +247,12 @@ export default function UnitLesson({ unit, lesson, nextId, locale }) {
             </p>
 
             <h3 className="text-base font-semibold text-ink">{t("Parte C · Completa los espacios", "Part C · Fill in the blanks")}</h3>
+            {lesson.choices && (
+              <div className="rounded-lg bg-slate-50 p-4">
+                <p className="text-sm text-slate-600">{t("Usa cada opción una sola vez:", "Use each option once:")}</p>
+                <p lang="en" className="mt-1 text-base font-semibold text-ink">{lesson.choices.join(" · ")}</p>
+              </div>
+            )}
             <ol className="space-y-3">
               {lesson.drills.map((prompt, i) => {
                 const key = `c${i + 1}`;

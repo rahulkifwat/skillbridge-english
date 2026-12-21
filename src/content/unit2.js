@@ -29,7 +29,9 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "repeat",
-              "say": "Ana is at the front desk."
+              "say": [
+                "Ana is at the front desk."
+              ]
             }
           ]
         },
@@ -40,9 +42,11 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "listen",
-              "say": "Ana is at the front desk.",
-              "say2": "Ana is at the front desk.",
-              "answer": "At the front desk."
+              "say": [
+                "Ana is at the front desk."
+              ],
+              "answer": "At the front desk.",
+              "twice": true
             }
           ]
         },
@@ -53,7 +57,9 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "read",
-              "say": "We are in room six.",
+              "say": [
+                "We are in room six."
+              ],
               "answer": "Estamos en el salón seis."
             }
           ]
@@ -65,7 +71,9 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "dictation",
-              "say": "I am ready.",
+              "say": [
+                "I am ready."
+              ],
               "answer": "I am ready."
             },
             {
@@ -203,7 +211,9 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "repeat",
-              "say": "We check the list first."
+              "say": [
+                "We check the list first."
+              ]
             }
           ]
         },
@@ -214,9 +224,11 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "listen",
-              "say": "We check the list first.",
-              "say2": "We check the list first.",
-              "answer": "The list."
+              "say": [
+                "We check the list first."
+              ],
+              "answer": "The list.",
+              "twice": true
             }
           ]
         },
@@ -227,7 +239,9 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "read",
-              "say": "They clean the tables.",
+              "say": [
+                "They clean the tables."
+              ],
               "answer": "Limpian las mesas."
             }
           ]
@@ -239,7 +253,9 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "dictation",
-              "say": "We check the list.",
+              "say": [
+                "We check the list."
+              ],
               "answer": "We check the list."
             },
             {
@@ -377,7 +393,9 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "repeat",
-              "say": "Rosa washes the cups after lunch."
+              "say": [
+                "Rosa washes the cups after lunch."
+              ]
             }
           ]
         },
@@ -388,9 +406,11 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "listen",
-              "say": "Rosa washes the cups after lunch.",
-              "say2": "Rosa washes the cups after lunch.",
-              "answer": "She washes the cups."
+              "say": [
+                "Rosa washes the cups after lunch."
+              ],
+              "answer": "She washes the cups.",
+              "twice": true
             }
           ]
         },
@@ -401,7 +421,9 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "read",
-              "say": "She studies English.",
+              "say": [
+                "She studies English."
+              ],
               "answer": "Ella estudia inglés."
             }
           ]
@@ -413,7 +435,9 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "dictation",
-              "say": "Rosa works here.",
+              "say": [
+                "Rosa works here."
+              ],
               "answer": "Rosa works here."
             },
             {
@@ -551,7 +575,9 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "repeat",
-              "say": "My shift starts at eight thirty."
+              "say": [
+                "My shift starts at eight thirty."
+              ]
             }
           ]
         },
@@ -562,9 +588,11 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "listen",
-              "say": "My shift starts at eight thirty.",
-              "say2": "My shift starts at eight thirty.",
-              "answer": "At eight thirty."
+              "say": [
+                "My shift starts at eight thirty."
+              ],
+              "answer": "At eight thirty.",
+              "twice": true
             }
           ]
         },
@@ -575,7 +603,9 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "read",
-              "say": "I study in the morning.",
+              "say": [
+                "I study in the morning."
+              ],
               "answer": "Estudio por la mañana."
             }
           ]
@@ -587,7 +617,9 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "dictation",
-              "say": "Class starts at nine.",
+              "say": [
+                "Class starts at nine."
+              ],
               "answer": "Class starts at nine."
             },
             {
@@ -725,7 +757,9 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "repeat",
-              "say": "I always walk to work."
+              "say": [
+                "I always walk to work."
+              ]
             }
           ]
         },
@@ -736,9 +770,11 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "listen",
-              "say": "I always walk to work.",
-              "say2": "I always walk to work.",
-              "answer": "Always."
+              "say": [
+                "I always walk to work."
+              ],
+              "answer": "Always.",
+              "twice": true
             }
           ]
         },
@@ -749,7 +785,9 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "read",
-              "say": "He is never late.",
+              "say": [
+                "He is never late."
+              ],
               "answer": "Él nunca llega tarde."
             }
           ]
@@ -761,7 +799,9 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "dictation",
-              "say": "I usually walk.",
+              "say": [
+                "I usually walk."
+              ],
               "answer": "I usually walk."
             },
             {
@@ -899,7 +939,9 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "repeat",
-              "say": "Ana doesn't work on Sunday."
+              "say": [
+                "Ana doesn't work on Sunday."
+              ]
             }
           ]
         },
@@ -910,9 +952,11 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "listen",
-              "say": "Ana doesn't work on Sunday.",
-              "say2": "Ana doesn't work on Sunday.",
-              "answer": "Sunday."
+              "say": [
+                "Ana doesn't work on Sunday."
+              ],
+              "answer": "Sunday.",
+              "twice": true
             }
           ]
         },
@@ -923,7 +967,9 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "read",
-              "say": "The room isn't available.",
+              "say": [
+                "The room isn't available."
+              ],
               "answer": "El salón no está disponible."
             }
           ]
@@ -935,7 +981,9 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "dictation",
-              "say": "I don't drive.",
+              "say": [
+                "I don't drive."
+              ],
               "answer": "I don't drive."
             },
             {
@@ -1073,7 +1121,9 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "repeat",
-              "say": "Does the bus stop here?"
+              "say": [
+                "Does the bus stop here?"
+              ]
             }
           ]
         },
@@ -1084,9 +1134,11 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "listen",
-              "say": "Does the bus stop here?",
-              "say2": "Does the bus stop here?",
-              "answer": "Whether it stops here."
+              "say": [
+                "Does the bus stop here?"
+              ],
+              "answer": "Whether it stops here.",
+              "twice": true
             }
           ]
         },
@@ -1097,7 +1149,9 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "read",
-              "say": "Does Eva teach here?",
+              "say": [
+                "Does Eva teach here?"
+              ],
               "answer": "¿Eva enseña aquí?"
             }
           ]
@@ -1109,7 +1163,9 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "dictation",
-              "say": "Do you work here?",
+              "say": [
+                "Do you work here?"
+              ],
               "answer": "Do you work here?"
             },
             {
@@ -1247,7 +1303,9 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "repeat",
-              "say": "First, sign in."
+              "say": [
+                "First, sign in."
+              ]
             }
           ]
         },
@@ -1258,9 +1316,11 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "listen",
-              "say": "First, sign in.",
-              "say2": "First, sign in.",
-              "answer": "Sign in."
+              "say": [
+                "First, sign in."
+              ],
+              "answer": "Sign in.",
+              "twice": true
             }
           ]
         },
@@ -1271,7 +1331,9 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "read",
-              "say": "Please show your badge.",
+              "say": [
+                "Please show your badge."
+              ],
               "answer": "Por favor, muestra tu credencial."
             }
           ]
@@ -1283,7 +1345,9 @@ export const UNIT2 = {
           "practice": [
             {
               "kind": "dictation",
-              "say": "Please wait here.",
+              "say": [
+                "Please wait here."
+              ],
               "answer": "Please wait here."
             },
             {
@@ -1481,6 +1545,15 @@ export const UNIT2 = {
         "prompt": "I am a new student. What do I do first? And then?"
       }
     ],
-    "turnsFollowLessons": true
+    "reviewLessons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
   }
 };

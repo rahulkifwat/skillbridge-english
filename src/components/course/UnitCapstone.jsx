@@ -12,7 +12,7 @@ const OUTLINE = "rounded-lg border border-teal-700 px-4 py-2 text-sm font-semibo
 const PANEL = "space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm";
 const INPUT = "w-full rounded-lg border border-slate-300 bg-white p-3 text-base";
 
-// Eight typed turns, graded by the backend against the target structures in the unit's source. The model
+// Typed turns, graded by the backend against the target structures in the unit's source. The model
 // answers arrive only after the learner has answered every turn.
 export default function UnitCapstone({ unit, capstone, videoSlot, locale }) {
   const en = locale === "en";
@@ -111,20 +111,22 @@ export default function UnitCapstone({ unit, capstone, videoSlot, locale }) {
         {capstone.notes && <p lang="en" className="text-base text-ink">{capstone.notes}</p>}
         <p className="text-sm text-slate-600">
           {t(
-            "Responde los ocho turnos con una oración completa. Al final verás tu puntaje y los modelos.",
-            "Reply to all eight turns in a full sentence. You will see your score and the model answers at the end."
+            "Responde todos los turnos con una oración completa. Al final verás tu puntaje y los modelos.",
+            "Reply to every turn in a full sentence. You will see your score and the model answers at the end."
           )}
         </p>
       </section>
 
       {capstone.turns.map((turn) => {
         const verdict = result?.answers[turn.turn];
+        const reviewLesson = capstone.reviewLessons?.[turn.turn - 1];
         return (
           <section key={turn.turn} className={PANEL} aria-labelledby={`turn-${turn.turn}`}>
             <h3 id={`turn-${turn.turn}`} className="text-base font-semibold text-ink">
               {t("Turno", "Turn")} {turn.turn}
             </h3>
             <p className="text-base text-ink">“{turn.prompt}”</p>
+            {turn.hint && <p className="text-sm text-slate-600">{turn.hint[locale]}</p>}
             <button
               type="button"
               onClick={() => speak(turn.turn, turn.prompt)}
@@ -155,9 +157,9 @@ export default function UnitCapstone({ unit, capstone, videoSlot, locale }) {
                     {t("Elementos clave", "Key elements")}: {verdict.keyElements}
                   </p>
                 )}
-                {!verdict.correct && capstone.turnsFollowLessons && (
-                  <Link href={`${unitHref(unit)}/l0${turn.turn}`} className="inline-block text-sm font-semibold text-teal-800 underline">
-                    {t(`Repasar la lección ${turn.turn}`, `Review lesson ${turn.turn}`)}
+                {!verdict.correct && reviewLesson && (
+                  <Link href={`${unitHref(unit)}/l0${reviewLesson}`} className="inline-block text-sm font-semibold text-teal-800 underline">
+                    {t(`Repasar la lección ${reviewLesson}`, `Review lesson ${reviewLesson}`)}
                   </Link>
                 )}
               </div>
