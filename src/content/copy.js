@@ -587,41 +587,6 @@ export const PAGES = {
     },
   },
 
-  myspace: {
-    es: {
-      title: "Mi espacio",
-      accessTitle: "Acceso del estudiante",
-      access:
-        "Ingresa a tu cuenta para retomar tus lecciones, consultar tu progreso y revisar los resultados de tus evaluaciones.",
-      emailLabel: "Correo electrónico",
-      passwordLabel: "Contraseña",
-      signIn: "Iniciar sesión",
-      createAccount: "Crear cuenta",
-      forgot: "Olvidé mi contraseña",
-      menuTitle: "Menú del estudiante",
-      menu: ["Continuar mi lección", "Mi progreso", "Mis evaluaciones", "Ayuda"],
-      notice: "Las credenciales del portal del estudiante se envían por correo al confirmar tu inscripción.",
-      lockedHint: "Bloqueado hasta iniciar sesión",
-      dashboardImage: "Vista previa del panel del estudiante",
-    },
-    en: {
-      title: "My Space",
-      accessTitle: "Student access",
-      access:
-        "Sign in to resume your lessons, check your progress, and review your assessment results.",
-      emailLabel: "Email address",
-      passwordLabel: "Password",
-      signIn: "Sign in",
-      createAccount: "Create account",
-      forgot: "Forgot my password",
-      menuTitle: "Student menu",
-      menu: ["Continue my lesson", "My progress", "My assessments", "Help"],
-      notice: "Student portal credentials are sent by email upon enrollment confirmation.",
-      lockedHint: "Locked until you sign in",
-      dashboardImage: "Student dashboard preview",
-    },
-  },
-
   partners: {
     es: {
       title: "Alianzas para colegios e institutos técnicos",

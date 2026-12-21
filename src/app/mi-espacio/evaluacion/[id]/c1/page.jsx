@@ -1,5 +1,5 @@
 import C1Check from "@/components/student/C1Check";
-import { PageHero, Section } from "@/components/ui/primitives";
+import PortalHeading from "@/components/portal/PortalHeading";
 import { getLocale } from "@/lib/locale";
 
 export const metadata = {
@@ -13,13 +13,11 @@ export default async function C1Page({ params }) {
   const en = locale === "en";
   return (
     <>
-      <PageHero
+      <PortalHeading
         title={en ? "Advanced placement check" : "Prueba avanzada de ubicación"}
         intro={en ? "Only available when your evaluator opens it for your account." : "Solo disponible cuando tu evaluador la abra para tu cuenta."}
       />
-      <Section>
-        <C1Check id={id} locale={locale} />
-      </Section>
+      <C1Check id={id} locale={locale} />
     </>
   );
 }

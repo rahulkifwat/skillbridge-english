@@ -2,102 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { currentUser, login, logout, myPlacementAttempts, PlacementApiError, register, studentReportUrl } from "@/lib/placementApi";
-import { isValidEmail } from "@/lib/api";
+import { myPlacementAttempts, studentReportUrl } from "@/lib/placementApi";
 
 const PANEL = "rounded-2xl border border-slate-200 bg-white p-5 shadow-sm";
 const BTN = "rounded-lg px-5 py-3 text-sm font-semibold disabled:opacity-50";
 const PRIMARY = `${BTN} bg-teal-600 text-white hover:bg-teal-700`;
 const OUTLINE = `${BTN} border-2 border-teal-600 text-teal-800 hover:bg-teal-50`;
-const INPUT = "mt-1 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-base";
 
 function formatDate(value, locale) {
   return value ? new Date(value).toLocaleDateString(locale === "en" ? "en-US" : "es-CO", { dateStyle: "medium" }) : "—";
-}
-
-// Sign-in and account creation use the existing /api/auth endpoints.
-function AuthForm({ t, onSignedIn }) {
-  const [mode, setMode] = useState("login");
-  const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(null);
-
-  async function submit(event) {
-    event.preventDefault();
-    setError(null);
-    if (!isValidEmail(email)) {
-      setError(t("Escribe un correo válido.", "Enter a valid email address."));
-      return;
-    }
-    if (mode === "register" && fullName.trim().length < 2) {
-      setError(t("Escribe tu nombre completo.", "Enter your full name."));
-      return;
-    }
-    if (password.length < 8) {
-      setError(t("La contraseña debe tener al menos 8 caracteres.", "The password must be at least 8 characters."));
-      return;
-    }
-    setBusy(true);
-    try {
-      if (mode === "register") {
-        await register({ fullName: fullName.trim(), email: email.trim(), password });
-      } else {
-        await login(email.trim(), password);
-      }
-      onSignedIn();
-    } catch (caught) {
-      if (caught instanceof PlacementApiError && caught.status === 401) {
-        setError(t("Correo o contraseña incorrectos.", "Incorrect email or password."));
-      } else if (caught instanceof PlacementApiError && caught.status === 409) {
-        setError(t("Ya existe una cuenta con este correo. Inicia sesión.", "An account with this email already exists. Please sign in."));
-      } else if (caught instanceof PlacementApiError && caught.status === 400) {
-        setError(caught.message);
-      } else {
-        setError(t("No pudimos conectar. Intenta de nuevo.", "We could not connect. Please try again."));
-      }
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  return (
-    <form onSubmit={submit} className={`${PANEL} mx-auto max-w-md space-y-5`} noValidate>
-      <h2 className="text-lg font-semibold text-ink">
-        {mode === "login" ? t("Inicia sesión para ver tus evaluaciones", "Sign in to see your assessments") : t("Crea tu cuenta", "Create your account")}
-      </h2>
-      {mode === "register" && (
-        <label className="block">
-          <span className="text-sm font-semibold text-ink">{t("Nombre completo", "Full name")}</span>
-          <input className={INPUT} value={fullName} onChange={(e) => setFullName(e.target.value)} autoComplete="name" />
-        </label>
-      )}
-      <label className="block">
-        <span className="text-sm font-semibold text-ink">{t("Correo electrónico", "Email")}</span>
-        <input type="email" className={INPUT} value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" />
-      </label>
-      <label className="block">
-        <span className="text-sm font-semibold text-ink">{t("Contraseña", "Password")}</span>
-        <input
-          type="password"
-          className={INPUT}
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          autoComplete={mode === "login" ? "current-password" : "new-password"}
-        />
-      </label>
-      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
-      <div className="flex flex-wrap items-center gap-3">
-        <button type="submit" disabled={busy} className={PRIMARY}>
-          {busy ? t("Enviando…", "Sending…") : mode === "login" ? t("Entrar", "Sign in") : t("Crear cuenta", "Create account")}
-        </button>
-        <button type="button" onClick={() => setMode(mode === "login" ? "register" : "login")} className="text-sm font-semibold text-teal-800 underline">
-          {mode === "login" ? t("No tengo cuenta", "I need an account") : t("Ya tengo cuenta", "I already have an account")}
-        </button>
-      </div>
-    </form>
-  );
 }
 
 function statusLine(item, t) {
@@ -157,101 +70,37 @@ function AttemptCard({ item, t, locale }) {
   );
 }
 
+// The My Space shell handles sign-in, so this only loads and lists the attempts.
 export default function StudentPlacement({ locale = "es" }) {
   const t = (es, en) => (locale === "en" ? en : es);
-
-  // "checking" while the session is read, then "signedOut" or "signedIn".
-  const [auth, setAuth] = useState("checking");
-  const [user, setUser] = useState(null);
-  const [items, setItems] = useState([]);
-  const [error, setError] = useState(null);
+  const [items, setItems] = useState(null); // null while loading
+  const [failed, setFailed] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
-  const [refreshing, setRefreshing] = useState(false);
-  const [authNotice, setAuthNotice] = useState(null);
 
   useEffect(() => {
     let active = true;
-    currentUser()
-      .then(async (data) => {
-        if (!active) return;
-        const account = data.user || null;
-        setUser(account);
-        setAuth("signedIn");
-        setRefreshing(true);
-        const list = await myPlacementAttempts();
-        if (!active) return;
-        setItems(list.items || []);
-        setError(null);
-      })
-      .catch((caught) => {
-        if (!active) return;
-        if (caught instanceof PlacementApiError && caught.status === 401) {
-          setAuth("signedOut");
-        } else {
-          setError(t("No pudimos cargar tus evaluaciones. Intenta de nuevo.", "We could not load your assessments. Please try again."));
-          setAuth("signedIn");
-        }
-      })
-      .finally(() => {
-        if (active) setRefreshing(false);
-      });
+    myPlacementAttempts()
+      .then((list) => active && setItems(list.items || []))
+      .catch(() => active && setFailed(true));
     return () => {
       active = false;
     };
-    // The translator changes only with the locale cookie, which is set before this page renders.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reloadKey]);
-
-  async function handleSignOut() {
-    try {
-      await logout();
-    } catch {
-      // Even if the call fails, the learner asked to leave, so the view resets.
-    }
-    setUser(null);
-    setItems([]);
-    setAuth("signedOut");
-    setAuthNotice(t("Sesión cerrada.", "Signed out."));
-  }
-
-  if (auth === "checking") {
-    return <p role="status" className="text-sm text-slate-600">{t("Cargando…", "Loading…")}</p>;
-  }
-
-  if (auth === "signedOut") {
-    return (
-      <div className="space-y-4">
-        {authNotice && <p role="status" className="text-sm text-slate-700">{authNotice}</p>}
-        <AuthForm t={t} onSignedIn={() => { setAuthNotice(null); setAuth("checking"); setReloadKey((k) => k + 1); }} />
-        <p className="mx-auto max-w-md text-center text-sm text-slate-600">
-          {t("¿Aún no has hecho la evaluación?", "Haven't taken the assessment yet?")}{" "}
-          <Link href="/evaluacion-de-ingreso/examen" className="font-semibold text-teal-800 underline">{t("Empezar aquí", "Start here")}</Link>
-        </p>
-      </div>
-    );
-  }
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-base text-slate-700">
-          {t("Hola", "Hello")}, <span className="font-semibold text-ink">{user?.fullName || user?.email}</span>
-        </p>
-        <button type="button" onClick={handleSignOut} className={OUTLINE}>{t("Cerrar sesión", "Sign out")}</button>
-      </div>
-
-      {error && (
+      {failed && (
         <div role="alert" className="flex flex-wrap items-center gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-900">
-          {error}
-          <button type="button" onClick={() => { setError(null); setAuth("checking"); setReloadKey((k) => k + 1); }} className="font-semibold underline">
+          {t("No pudimos cargar tus evaluaciones. Intenta de nuevo.", "We could not load your assessments. Please try again.")}
+          <button type="button" onClick={() => { setFailed(false); setReloadKey((k) => k + 1); }} className="font-semibold underline">
             {t("Reintentar", "Retry")}
           </button>
         </div>
       )}
 
-      {refreshing && <p role="status" className="text-sm text-slate-600">{t("Actualizando…", "Updating…")}</p>}
+      {!items && !failed && <p role="status" className="text-sm text-slate-600">{t("Cargando…", "Loading…")}</p>}
 
-      {!refreshing && !error && items.length === 0 && (
+      {items?.length === 0 && (
         <div className={`${PANEL} space-y-3`}>
           <p className="text-base font-semibold text-ink">{t("Aún no tienes evaluaciones de ubicación.", "You do not have any placement assessments yet.")}</p>
           <p className="text-sm text-slate-700">
@@ -261,7 +110,7 @@ export default function StudentPlacement({ locale = "es" }) {
         </div>
       )}
 
-      {items.length > 0 && (
+      {items?.length > 0 && (
         <ul className="grid gap-4 md:grid-cols-2">
           {items.map((item) => (
             <AttemptCard key={item.id} item={item} t={t} locale={locale} />

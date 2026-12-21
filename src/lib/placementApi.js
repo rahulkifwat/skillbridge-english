@@ -29,7 +29,7 @@ function failure(response, json) {
 }
 
 // Token calls never send cookies; session calls always do.
-async function call(path, { method = "GET", body, token, headers = {} } = {}) {
+export async function call(path, { method = "GET", body, token, headers = {} } = {}) {
   const init = { method, credentials: token ? "omit" : "include", headers: { ...headers } };
   if (token) init.headers["X-Placement-Token"] = token;
   if (body !== undefined) {

@@ -17,9 +17,8 @@ export default async function PlacementPage() {
             <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{p.headline}</h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">{p.intro}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/mi-espacio">{p.cta}</ButtonLink>
+              <ButtonLink href="/evaluacion-de-ingreso/examen">{p.cta}</ButtonLink>
               <ButtonLink href="/evaluacion-de-ingreso/pantallas" variant="outline">{p.screensLink}</ButtonLink>
-              <ButtonLink href="/evaluacion-de-ingreso/examen" variant="outline">Comenzar la evaluación / Start the assessment</ButtonLink>
             </div>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white/5">
@@ -61,7 +60,7 @@ export default async function PlacementPage() {
         <H2>{p.resultTitle}</H2>
         <Prose>{p.result}</Prose>
         <div className="mt-6">
-          <ButtonLink href="/mi-espacio">{p.resultCta}</ButtonLink>
+          <ButtonLink href="/evaluacion-de-ingreso/examen">{p.resultCta}</ButtonLink>
         </div>
       </Section>
     </>

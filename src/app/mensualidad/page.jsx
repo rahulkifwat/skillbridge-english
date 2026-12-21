@@ -10,7 +10,7 @@ export default async function PricingPage() {
   const actions = (
     <div className="flex flex-wrap gap-3">
       <ButtonLink href="/contacto">{p.enrollCta}</ButtonLink>
-      <ButtonLink href="/mi-espacio" variant="outline">{p.assessCta}</ButtonLink>
+      <ButtonLink href="/evaluacion-de-ingreso/examen" variant="outline">{p.assessCta}</ButtonLink>
     </div>
   );
 
