@@ -1,8 +1,8 @@
-// The 10 Unit 1 video slots. An empty string shows the placeholder card.
+// Video slots, 10 per unit. An empty string shows the placeholder card.
 // To publish a video, set its address here, for example "/media/unit1/U1_L01_VID.mp4" for a file in
 // public/media/unit1, or a full https:// address. No component needs to change. Rebuild and restart the
 // site afterwards: a production Next.js server does not pick up files added to public while it runs.
-export const UNIT1_VIDEOS = {
+export const UNIT_VIDEOS = {
   U1_INTRO_20S: "",
   U1_L01_VID: "",
   U1_L02_VID: "",
@@ -13,4 +13,15 @@ export const UNIT1_VIDEOS = {
   U1_L07_VID: "",
   U1_L08_VID: "",
   U1_CAPSTONE_VID: "",
+
+  U2_INTRO_20S: "",
+  U2_L01_VID: "",
+  U2_L02_VID: "",
+  U2_L03_VID: "",
+  U2_L04_VID: "",
+  U2_L05_VID: "",
+  U2_L06_VID: "",
+  U2_L07_VID: "",
+  U2_L08_VID: "",
+  U2_CAPSTONE_VID: "",
 };

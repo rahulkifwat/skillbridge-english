@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import UnitVideoSlot from "@/components/unit1/UnitVideoSlot";
+import VideoSlot from "@/components/course/VideoSlot";
 import { speakAndWait } from "@/lib/placementSpeech";
+import TeacherPractice from "@/components/course/TeacherPractice";
 import { usePortal } from "@/components/portal/PortalShell";
-import { completePart, PASS_SCORE, submitLesson } from "@/lib/courseApi";
+import { completePart, PASS_SCORE, submitLesson, unitHref, unitProgress } from "@/lib/courseApi";
 
 const PRIMARY = "rounded-lg bg-teal-600 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-50";
 const OUTLINE = "rounded-lg border border-teal-700 px-4 py-2 text-sm font-semibold text-teal-800 hover:bg-teal-50";
@@ -13,12 +14,13 @@ const PANEL = "space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow
 const INPUT = "w-full rounded-lg border border-slate-300 bg-white p-3 text-base";
 const LOCKED = "rounded-xl bg-slate-100 p-5 text-base text-slate-700";
 
-export default function Unit1Lesson({ lesson, nextId, locale }) {
+export default function UnitLesson({ unit, lesson, nextId, locale }) {
   const en = locale === "en";
   const t = (es, english) => (en ? english : es);
 
   const { progress, setProgress } = usePortal();
-  const mine = progress.lessons.find((item) => item.id === lesson.id);
+  const current = unitProgress(progress, unit);
+  const mine = current.lessons.find((item) => item.id === lesson.id);
   const saveFailed = t("No pudimos guardar tu avance. Revisa tu conexión e intenta de nuevo.", "We could not save your progress. Check your connection and try again.");
 
   // Part A: the four teacher cards must all be opened, then the learner confirms.
@@ -48,7 +50,7 @@ export default function Unit1Lesson({ lesson, nextId, locale }) {
     }
     setPartAMessage(null);
     try {
-      setProgress((await completePart(lesson.id, "partA")).progress);
+      setProgress((await completePart(unit, lesson.id, "partA")).progress);
     } catch {
       setPartAMessage(saveFailed);
     }
@@ -64,7 +66,7 @@ export default function Unit1Lesson({ lesson, nextId, locale }) {
   async function savePartB() {
     setPartBFailed(false);
     try {
-      setProgress((await completePart(lesson.id, "partB")).progress);
+      setProgress((await completePart(unit, lesson.id, "partB")).progress);
     } catch {
       setPartBFailed(true);
     }
@@ -100,7 +102,7 @@ export default function Unit1Lesson({ lesson, nextId, locale }) {
     let outcome;
     setSending(true);
     try {
-      const data = await submitLesson(lesson.id, responses);
+      const data = await submitLesson(unit, lesson.id, responses);
       outcome = data.result;
       setProgress(data.progress);
     } catch {
@@ -118,13 +120,14 @@ export default function Unit1Lesson({ lesson, nextId, locale }) {
     );
   }
 
+  const itemLabel = { rewrite: "", order: t("Ordena: ", "Put in order: "), fix: t("Corrige: ", "Correct: ") };
+
   if (!mine.unlocked) {
     return (
       <div className={LOCKED} role="status">
-        {t(
-          "Esta lección se abre cuando completes la anterior con 20 de 25 puntos.",
-          "This lesson opens when you complete the previous one with 20 of 25 points."
-        )}
+        {current.unlocked
+          ? t("Esta lección se abre cuando completes la anterior con 20 de 25 puntos.", "This lesson opens when you complete the previous one with 20 of 25 points.")
+          : t("Esta unidad se abre cuando apruebes la anterior.", "This unit opens when you pass the previous one.")}
       </div>
     );
   }
@@ -132,7 +135,7 @@ export default function Unit1Lesson({ lesson, nextId, locale }) {
   const fallbackCard = (
     <div className="space-y-3 rounded-xl bg-teal-50 p-5">
       <p className="text-sm font-semibold text-teal-900">{t("Resumen de la lección", "Lesson summary")}</p>
-      <p className="text-base text-slate-800">{lesson.goal}</p>
+      <p className="text-base text-slate-800">{lesson.goal[locale]}</p>
       <ul className="list-disc space-y-1 pl-5 text-sm text-slate-700">
         {lesson.teachers.map((teacher) => (
           <li key={teacher.name}>
@@ -151,7 +154,7 @@ export default function Unit1Lesson({ lesson, nextId, locale }) {
         <h2 id="part-a" className="text-lg font-semibold text-ink">
           {t("Parte A · Video y profesores", "Part A · Video and teachers")}
         </h2>
-        <UnitVideoSlot slotId={lesson.videoSlot} title={lesson.title} fallback={fallbackCard} />
+        <VideoSlot slotId={lesson.videoSlot} title={lesson.title} fallback={fallbackCard} />
         <div className="space-y-2">
           {lesson.teachers.map((teacher) => (
             <details
@@ -165,6 +168,7 @@ export default function Unit1Lesson({ lesson, nextId, locale }) {
                 {teacher.name} · {teacher.focus}
               </summary>
               <p className="mt-3 text-base leading-relaxed text-slate-700">{teacher.text}</p>
+              {teacher.practice?.map((practice) => <TeacherPractice key={practice.kind} practice={practice} t={t} />)}
             </details>
           ))}
         </div>
@@ -259,19 +263,19 @@ export default function Unit1Lesson({ lesson, nextId, locale }) {
             </ol>
 
             <h3 className="text-base font-semibold text-ink">
-              {t("Parte D · Corrige la oración", "Part D · Correct the sentence")}
+              {t("Parte D · Escribe la oración", "Part D · Write the sentence")}
             </h3>
             <p className="text-sm text-slate-600">
-              {t("Usa mayúsculas y signo final exactos. Esta parte es estricta.", "Use exact capitalization and final punctuation. This part is strict.")}
+              {t("Escribe la oración completa con mayúscula inicial y signo final. Al ordenar, empieza una afirmación con el sujeto.", "Write the full sentence with a capital letter and final punctuation. When you order the words, start a statement with the subject.")}
             </p>
             <ol className="space-y-3">
-              {lesson.items.map((prompt, i) => {
+              {lesson.items.map((item, i) => {
                 const key = `i${i + 1}`;
                 const verdict = result?.answers[key];
                 return (
                   <li key={key} className="space-y-1">
                     <label className="block text-base text-ink" htmlFor={key}>
-                      {i + 1}. {prompt}
+                      {i + 1}. {itemLabel[item.kind]}{item.text}
                     </label>
                     <input
                       id={key}
@@ -302,12 +306,12 @@ export default function Unit1Lesson({ lesson, nextId, locale }) {
               )}
             </div>
             {mine.passed && nextId && (
-              <Link href={`/mi-espacio/unidad-1/${nextId}`} className={PRIMARY}>
+              <Link href={`${unitHref(unit)}/${nextId}`} className={PRIMARY}>
                 {t("Siguiente lección", "Next lesson")}
               </Link>
             )}
             {mine.passed && !nextId && (
-              <Link href="/mi-espacio/unidad-1/capstone" className={PRIMARY}>
+              <Link href={`${unitHref(unit)}/capstone`} className={PRIMARY}>
                 {t("Ir a la simulación final", "Go to the final simulation")}
               </Link>
             )}

@@ -1,10 +1,12 @@
 // Unit 1 course content, from SkillBridge_Unit_1_Complete_Developer_Package.pdf (19 pages).
 // Answer keys are not here: the backend grades each attempt (backend/src/data/unit1Answers.js, same order).
-// Video slot IDs (U1_*) match the package. Their addresses are set in unit1Videos.js.
 
 export const UNIT1 = {
-  "unitNumber": 1,
-  "title": "Unit 1 · Foundations",
+  "number": 1,
+  "name": {
+    "es": "Fundamentos",
+    "en": "Foundations"
+  },
   "cefr": "A0–A1",
   "introVideoSlot": "U1_INTRO_20S",
   "capstoneVideoSlot": "U1_CAPSTONE_VID",
@@ -14,7 +16,10 @@ export const UNIT1 = {
       "moduleId": "U1_L01",
       "number": 1,
       "title": "The Alphabet & Spelling Names",
-      "goal": "Pronounce English vowel and consonant names accurately, spell personal names letter by letter, and recognize basic capitalization.",
+      "goal": {
+        "es": "Pronuncia los nombres de las vocales y consonantes en inglés, deletrea nombres y reconoce el uso básico de las mayúsculas.",
+        "en": "Pronounce English vowel and consonant names accurately, spell personal names letter by letter, and recognize basic capitalization."
+      },
       "videoSlot": "U1_L01_VID",
       "teachers": [
         {
@@ -106,16 +111,46 @@ export const UNIT1 = {
         "His code ___ G4."
       ],
       "items": [
-        "my name is mia",
-        "this is ben",
-        "her name is ana",
-        "his code is b7",
-        "how do you spell your name",
-        "nice to meet you",
-        "my partner is leo",
-        "write your name here",
-        "his name is david",
-        "please spell mia"
+        {
+          "kind": "rewrite",
+          "text": "my name is mia"
+        },
+        {
+          "kind": "rewrite",
+          "text": "this is ben"
+        },
+        {
+          "kind": "rewrite",
+          "text": "her name is ana"
+        },
+        {
+          "kind": "rewrite",
+          "text": "his code is b7"
+        },
+        {
+          "kind": "rewrite",
+          "text": "how do you spell your name"
+        },
+        {
+          "kind": "rewrite",
+          "text": "nice to meet you"
+        },
+        {
+          "kind": "rewrite",
+          "text": "my partner is leo"
+        },
+        {
+          "kind": "rewrite",
+          "text": "write your name here"
+        },
+        {
+          "kind": "rewrite",
+          "text": "his name is david"
+        },
+        {
+          "kind": "rewrite",
+          "text": "please spell mia"
+        }
       ]
     },
     {
@@ -123,7 +158,10 @@ export const UNIT1 = {
       "moduleId": "U1_L02",
       "number": 2,
       "title": "Greetings, Farewells & Introductions",
-      "goal": "Use time-of-day greetings, introduce oneself and others formally and informally, and close conversations politely.",
+      "goal": {
+        "es": "Saluda según la hora del día, preséntate y presenta a otras personas de manera formal e informal, y despídete con cortesía.",
+        "en": "Use time-of-day greetings, introduce oneself and others formally and informally, and close conversations politely."
+      },
       "videoSlot": "U1_L02_VID",
       "teachers": [
         {
@@ -215,16 +253,46 @@ export const UNIT1 = {
         "See you ___ Monday."
       ],
       "items": [
-        "good morning mr silva",
-        "hello i am carlos",
-        "nice to meet you too",
-        "how are you today",
-        "i am fine thank you",
-        "good afternoon dr elena",
-        "see you tomorrow",
-        "have a great day",
-        "good night everyone",
-        "hi im sofia"
+        {
+          "kind": "rewrite",
+          "text": "good morning mr silva"
+        },
+        {
+          "kind": "rewrite",
+          "text": "hello i am carlos"
+        },
+        {
+          "kind": "rewrite",
+          "text": "nice to meet you too"
+        },
+        {
+          "kind": "rewrite",
+          "text": "how are you today"
+        },
+        {
+          "kind": "rewrite",
+          "text": "i am fine thank you"
+        },
+        {
+          "kind": "rewrite",
+          "text": "good afternoon dr elena"
+        },
+        {
+          "kind": "rewrite",
+          "text": "see you tomorrow"
+        },
+        {
+          "kind": "rewrite",
+          "text": "have a great day"
+        },
+        {
+          "kind": "rewrite",
+          "text": "good night everyone"
+        },
+        {
+          "kind": "rewrite",
+          "text": "hi im sofia"
+        }
       ]
     },
     {
@@ -232,7 +300,10 @@ export const UNIT1 = {
       "moduleId": "U1_L03",
       "number": 3,
       "title": "Subject Pronouns & Verb 'To Be' (Affirmative)",
-      "goal": "Match subject pronouns (I, you, he, she, it, we, they) with am, is, and are in full and contracted forms.",
+      "goal": {
+        "es": "Combina los pronombres (I, you, he, she, it, we, they) con am, is y are en su forma completa y contraída.",
+        "en": "Match subject pronouns (I, you, he, she, it, we, they) with am, is, and are in full and contracted forms."
+      },
       "videoSlot": "U1_L03_VID",
       "teachers": [
         {
@@ -324,16 +395,46 @@ export const UNIT1 = {
         "I ___ in Unit 1."
       ],
       "items": [
-        "i am a student",
-        "she is our instructor",
-        "they are from colombia",
-        "he is in room 4",
-        "we are ready to start",
-        "it is a new laptop",
-        "you are in group a",
-        "im ready for class",
-        "shes in apartado",
-        "theyre technical students"
+        {
+          "kind": "rewrite",
+          "text": "i am a student"
+        },
+        {
+          "kind": "rewrite",
+          "text": "she is our instructor"
+        },
+        {
+          "kind": "rewrite",
+          "text": "they are from colombia"
+        },
+        {
+          "kind": "rewrite",
+          "text": "he is in room 4"
+        },
+        {
+          "kind": "rewrite",
+          "text": "we are ready to start"
+        },
+        {
+          "kind": "rewrite",
+          "text": "it is a new laptop"
+        },
+        {
+          "kind": "rewrite",
+          "text": "you are in group a"
+        },
+        {
+          "kind": "rewrite",
+          "text": "im ready for class"
+        },
+        {
+          "kind": "rewrite",
+          "text": "shes in apartado"
+        },
+        {
+          "kind": "rewrite",
+          "text": "theyre technical students"
+        }
       ]
     },
     {
@@ -341,7 +442,10 @@ export const UNIT1 = {
       "moduleId": "U1_L04",
       "number": 4,
       "title": "Negative Statements & Yes/No Questions with 'To Be'",
-      "goal": "Form negative statements (am not, isn't, aren't), ask Yes/No questions by inverting 'to be', and give accurate short answers.",
+      "goal": {
+        "es": "Forma oraciones negativas (am not, isn't, aren't), haz preguntas de sí o no invirtiendo el verbo to be y da respuestas cortas.",
+        "en": "Form negative statements (am not, isn't, aren't), ask Yes/No questions by inverting 'to be', and give accurate short answers."
+      },
       "videoSlot": "U1_L04_VID",
       "teachers": [
         {
@@ -433,16 +537,46 @@ export const UNIT1 = {
         "It ___ cold today. (negative)"
       ],
       "items": [
-        "are you a new student",
-        "i am not late",
-        "he isnt in the office",
-        "is she the coordinator",
-        "yes i am",
-        "no they arent",
-        "we arent in group b",
-        "are they from turbo",
-        "no im not",
-        "yes she is"
+        {
+          "kind": "rewrite",
+          "text": "are you a new student"
+        },
+        {
+          "kind": "rewrite",
+          "text": "i am not late"
+        },
+        {
+          "kind": "rewrite",
+          "text": "he isnt in the office"
+        },
+        {
+          "kind": "rewrite",
+          "text": "is she the coordinator"
+        },
+        {
+          "kind": "rewrite",
+          "text": "yes i am"
+        },
+        {
+          "kind": "rewrite",
+          "text": "no they arent"
+        },
+        {
+          "kind": "rewrite",
+          "text": "we arent in group b"
+        },
+        {
+          "kind": "rewrite",
+          "text": "are they from turbo"
+        },
+        {
+          "kind": "rewrite",
+          "text": "no im not"
+        },
+        {
+          "kind": "rewrite",
+          "text": "yes she is"
+        }
       ]
     },
     {
@@ -450,7 +584,10 @@ export const UNIT1 = {
       "moduleId": "U1_L05",
       "number": 5,
       "title": "Numbers 0–10, ID Codes & Phone Numbers",
-      "goal": "Say and transcribe digits 0–10, alphanumeric ID codes, and 10-digit Colombian phone numbers accurately.",
+      "goal": {
+        "es": "Di y escribe los dígitos del 0 al 10, códigos de identificación y números de teléfono colombianos de 10 dígitos.",
+        "en": "Say and transcribe digits 0–10, alphanumeric ID codes, and 10-digit Colombian phone numbers accurately."
+      },
       "videoSlot": "U1_L05_VID",
       "teachers": [
         {
@@ -542,16 +679,46 @@ export const UNIT1 = {
         "Six minus six is ___."
       ],
       "items": [
-        "my student code is c408",
-        "please repeat the last four digits",
-        "room 105 is on the first floor",
-        "my extension is 209",
-        "is that a zero or an eight",
-        "her badge number is 912",
-        "the password has six digits",
-        "zero one two three four",
-        "five six seven eight nine ten",
-        "call me at 310 602 7415"
+        {
+          "kind": "rewrite",
+          "text": "my student code is c408"
+        },
+        {
+          "kind": "rewrite",
+          "text": "please repeat the last four digits"
+        },
+        {
+          "kind": "rewrite",
+          "text": "room 105 is on the first floor"
+        },
+        {
+          "kind": "rewrite",
+          "text": "my extension is 209"
+        },
+        {
+          "kind": "rewrite",
+          "text": "is that a zero or an eight"
+        },
+        {
+          "kind": "rewrite",
+          "text": "her badge number is 912"
+        },
+        {
+          "kind": "rewrite",
+          "text": "the password has six digits"
+        },
+        {
+          "kind": "rewrite",
+          "text": "zero one two three four"
+        },
+        {
+          "kind": "rewrite",
+          "text": "five six seven eight nine ten"
+        },
+        {
+          "kind": "rewrite",
+          "text": "call me at 310 602 7415"
+        }
       ]
     },
     {
@@ -559,7 +726,10 @@ export const UNIT1 = {
       "moduleId": "U1_L06",
       "number": 6,
       "title": "Countries, Cities & Nationalities",
-      "goal": "Ask and answer 'Where are you from?', state home cities and countries, and use capitalized nationality adjectives.",
+      "goal": {
+        "es": "Pregunta y responde «Where are you from?», di tu ciudad y tu país, y usa las nacionalidades con mayúscula.",
+        "en": "Ask and answer 'Where are you from?', state home cities and countries, and use capitalized nationality adjectives."
+      },
       "videoSlot": "U1_L06_VID",
       "teachers": [
         {
@@ -651,16 +821,46 @@ export const UNIT1 = {
         "He is ___ Canada."
       ],
       "items": [
-        "where are you from",
-        "i am from colombia",
-        "she is colombian",
-        "he is from the united states",
-        "he is american",
-        "are you from medellin",
-        "no im from carepa",
-        "they are mexican",
-        "our client is in new york",
-        "im from apartado antioquia"
+        {
+          "kind": "rewrite",
+          "text": "where are you from"
+        },
+        {
+          "kind": "rewrite",
+          "text": "i am from colombia"
+        },
+        {
+          "kind": "rewrite",
+          "text": "she is colombian"
+        },
+        {
+          "kind": "rewrite",
+          "text": "he is from the united states"
+        },
+        {
+          "kind": "rewrite",
+          "text": "he is american"
+        },
+        {
+          "kind": "rewrite",
+          "text": "are you from medellin"
+        },
+        {
+          "kind": "rewrite",
+          "text": "no im from carepa"
+        },
+        {
+          "kind": "rewrite",
+          "text": "they are mexican"
+        },
+        {
+          "kind": "rewrite",
+          "text": "our client is in new york"
+        },
+        {
+          "kind": "rewrite",
+          "text": "im from apartado antioquia"
+        }
       ]
     },
     {
@@ -668,7 +868,10 @@ export const UNIT1 = {
       "moduleId": "U1_L07",
       "number": 7,
       "title": "Classroom & Office Objects (Articles A/An & Plurals)",
-      "goal": "Identify everyday study and remote-work items using 'a', 'an', 'this/that', and regular plural nouns.",
+      "goal": {
+        "es": "Nombra objetos de estudio y de trabajo remoto con a, an, this y that, y forma plurales regulares.",
+        "en": "Identify everyday study and remote-work items using 'a', 'an', 'this/that', and regular plural nouns."
+      },
       "videoSlot": "U1_L07_VID",
       "teachers": [
         {
@@ -760,16 +963,46 @@ export const UNIT1 = {
         "Those ___ new monitors."
       ],
       "items": [
-        "this is a laptop",
-        "that is an id card",
-        "it is an email address",
-        "these are two notebooks",
-        "what is this in english",
-        "it is a keyboard",
-        "is this your badge",
-        "yes it is my badge",
-        "she has an office chair",
-        "those are blue pens"
+        {
+          "kind": "rewrite",
+          "text": "this is a laptop"
+        },
+        {
+          "kind": "rewrite",
+          "text": "that is an id card"
+        },
+        {
+          "kind": "rewrite",
+          "text": "it is an email address"
+        },
+        {
+          "kind": "rewrite",
+          "text": "these are two notebooks"
+        },
+        {
+          "kind": "rewrite",
+          "text": "what is this in english"
+        },
+        {
+          "kind": "rewrite",
+          "text": "it is a keyboard"
+        },
+        {
+          "kind": "rewrite",
+          "text": "is this your badge"
+        },
+        {
+          "kind": "rewrite",
+          "text": "yes it is my badge"
+        },
+        {
+          "kind": "rewrite",
+          "text": "she has an office chair"
+        },
+        {
+          "kind": "rewrite",
+          "text": "those are blue pens"
+        }
       ]
     },
     {
@@ -777,7 +1010,10 @@ export const UNIT1 = {
       "moduleId": "U1_L08",
       "number": 8,
       "title": "Contact Details, Emails & Registration Forms",
-      "goal": "Ask for, dictate, and verify full names, email addresses (@ = at, . = dot, _ = underscore), and registration details.",
+      "goal": {
+        "es": "Pide, dicta y verifica nombres completos, correos (@ = at, . = dot, _ = underscore) y datos de inscripción.",
+        "en": "Ask for, dictate, and verify full names, email addresses (@ = at, . = dot, _ = underscore), and registration details."
+      },
       "videoSlot": "U1_L08_VID",
       "teachers": [
         {
@@ -869,23 +1105,58 @@ export const UNIT1 = {
         "Welcome ___ SkillBridge English Academy!"
       ],
       "items": [
-        "what is your full name",
-        "what is your email address",
-        "it is ana dot gomez at skillbridge dot com",
-        "what is your id number",
-        "please check your contact details",
-        "everything is correct",
-        "my full name is carlos perez",
-        "you say at and dot",
-        "welcome to skillbridge english academy",
-        "what is your phone number"
+        {
+          "kind": "rewrite",
+          "text": "what is your full name"
+        },
+        {
+          "kind": "rewrite",
+          "text": "what is your email address"
+        },
+        {
+          "kind": "rewrite",
+          "text": "it is ana dot gomez at skillbridge dot com"
+        },
+        {
+          "kind": "rewrite",
+          "text": "what is your id number"
+        },
+        {
+          "kind": "rewrite",
+          "text": "please check your contact details"
+        },
+        {
+          "kind": "rewrite",
+          "text": "everything is correct"
+        },
+        {
+          "kind": "rewrite",
+          "text": "my full name is carlos perez"
+        },
+        {
+          "kind": "rewrite",
+          "text": "you say at and dot"
+        },
+        {
+          "kind": "rewrite",
+          "text": "welcome to skillbridge english academy"
+        },
+        {
+          "kind": "rewrite",
+          "text": "what is your phone number"
+        }
       ]
     }
   ],
   "capstone": {
-    "title": "Registration Desk check-in",
-    "setting": "International Technical Training Orientation Desk.",
-    "role": "Incoming trainee registering for classes and verifying personal identification, city of origin, phone number, and email address.",
+    "title": {
+      "es": "Simulación final · Registration Desk",
+      "en": "Final simulation · Registration Desk"
+    },
+    "scene": {
+      "es": "Estás en la mesa de inscripción de un centro internacional de formación técnica. Eres un estudiante nuevo: te registras y confirmas tu identificación, ciudad, teléfono y correo. Usa datos ficticios.",
+      "en": "You are at the registration desk of an international technical training center. You are a new student: register and confirm your ID, city, phone number and email. Use made-up details."
+    },
     "turns": [
       {
         "turn": 1,

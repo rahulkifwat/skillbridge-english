@@ -1,19 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import UnitVideoSlot from "@/components/unit1/UnitVideoSlot";
+import Link from "next/link";
+import VideoSlot from "@/components/course/VideoSlot";
 import { speakAndWait } from "@/lib/placementSpeech";
 import { usePortal } from "@/components/portal/PortalShell";
-import { CAPSTONE_PASS, submitCapstone } from "@/lib/courseApi";
+import { submitCapstone, unitHref, unitProgress } from "@/lib/courseApi";
 
 const PRIMARY = "rounded-lg bg-teal-600 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-700 disabled:opacity-50";
 const OUTLINE = "rounded-lg border border-teal-700 px-4 py-2 text-sm font-semibold text-teal-800 hover:bg-teal-50";
 const PANEL = "space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm";
 const INPUT = "w-full rounded-lg border border-slate-300 bg-white p-3 text-base";
 
-// Eight typed turns, graded by the backend against the target structures in the package. The model
+// Eight typed turns, graded by the backend against the target structures in the unit's source. The model
 // answers arrive only after the learner has answered every turn.
-export default function Unit1Capstone({ capstone, videoSlot, locale }) {
+export default function UnitCapstone({ unit, capstone, videoSlot, locale }) {
   const en = locale === "en";
   const t = (es, english) => (en ? english : es);
   const [answers, setAnswers] = useState({});
@@ -21,13 +22,14 @@ export default function Unit1Capstone({ capstone, videoSlot, locale }) {
   const [message, setMessage] = useState(null);
   const [sending, setSending] = useState(false);
   const { progress, setProgress } = usePortal();
+  const current = unitProgress(progress, unit);
+  const nextUnit = unitProgress(progress, unit + 1);
   const [speaking, setSpeaking] = useState(null);
 
   const fallback = (
     <div className="space-y-2 rounded-xl bg-teal-50 p-5">
-      <p className="text-base font-semibold text-teal-900">{capstone.title}</p>
-      <p className="text-base text-slate-800">{capstone.setting}</p>
-      <p className="text-sm text-slate-700">{capstone.role}</p>
+      <p className="text-base font-semibold text-teal-900">{capstone.title[locale]}</p>
+      <p className="text-sm text-slate-700">{t("Video próximamente. Completa la simulación a continuación.", "Video coming soon. Complete the simulation below.")}</p>
     </div>
   );
 
@@ -46,7 +48,7 @@ export default function Unit1Capstone({ capstone, videoSlot, locale }) {
     let outcome;
     setSending(true);
     try {
-      const data = await submitCapstone(answers);
+      const data = await submitCapstone(unit, answers);
       outcome = data.result;
       setProgress(data.progress);
     } catch {
@@ -60,7 +62,7 @@ export default function Unit1Capstone({ capstone, videoSlot, locale }) {
     setMessage(
       outcome.passed
         ? t(`¡Aprobado! ${outcome.score} de ${outcome.max}.`, `Passed! ${outcome.score} of ${outcome.max}.`)
-        : t(`${outcome.score} de ${outcome.max}. Necesitas ${CAPSTONE_PASS}. Revisa los turnos marcados e intenta de nuevo.`, `${outcome.score} of ${outcome.max}. You need ${CAPSTONE_PASS}. Review the marked turns and try again.`)
+        : t(`${outcome.score} de ${outcome.max}. Necesitas ${current.capstone.pass}. Revisa los turnos marcados e intenta de nuevo.`, `${outcome.score} of ${outcome.max}. You need ${current.capstone.pass}. Review the marked turns and try again.`)
     );
   }
 
@@ -70,7 +72,7 @@ export default function Unit1Capstone({ capstone, videoSlot, locale }) {
     setSpeaking(null);
   }
 
-  if (!progress.capstone.unlocked) {
+  if (!current.capstone.unlocked) {
     return (
       <p role="status" className="rounded-xl bg-slate-100 p-5 text-base text-slate-700">
         {t("La simulación final se abre al aprobar las ocho lecciones.", "The final simulation opens when you pass all eight lessons.")}
@@ -84,13 +86,33 @@ export default function Unit1Capstone({ capstone, videoSlot, locale }) {
         <h2 id="scenario" className="text-lg font-semibold text-ink">
           {t("Escenario", "Scenario")}
         </h2>
-        <UnitVideoSlot slotId={videoSlot} title={capstone.title} fallback={fallback} />
-        <p className="text-base text-slate-700">{capstone.setting}</p>
-        <p className="text-base text-slate-700">{capstone.role}</p>
+        <VideoSlot slotId={videoSlot} title={capstone.title[locale]} fallback={fallback} />
+        <p className="text-base text-slate-700">{capstone.scene[locale]}</p>
+        {capstone.schedule && (
+          <table lang="en" className="w-full text-left text-sm sm:text-base">
+            <thead>
+              <tr className="border-b border-slate-300 text-slate-600">
+                <th scope="col" className="py-2 pr-3">Day</th>
+                <th scope="col" className="py-2 pr-3">Hours</th>
+                <th scope="col" className="py-2">First task</th>
+              </tr>
+            </thead>
+            <tbody>
+              {capstone.schedule.map(([day, hours, task]) => (
+                <tr key={day} className="border-b border-slate-200">
+                  <th scope="row" className="py-2 pr-3 font-medium text-ink">{day}</th>
+                  <td className="py-2 pr-3">{hours}</td>
+                  <td className="py-2">{task}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        {capstone.notes && <p lang="en" className="text-base text-ink">{capstone.notes}</p>}
         <p className="text-sm text-slate-600">
           {t(
-            "Responde los ocho turnos con una oración completa. Usa datos ficticios. Al final verás tu puntaje y los modelos.",
-            "Reply to all eight turns in a full sentence. Use made-up details. You will see your score and the model answers at the end."
+            "Responde los ocho turnos con una oración completa. Al final verás tu puntaje y los modelos.",
+            "Reply to all eight turns in a full sentence. You will see your score and the model answers at the end."
           )}
         </p>
       </section>
@@ -109,7 +131,7 @@ export default function Unit1Capstone({ capstone, videoSlot, locale }) {
               disabled={speaking !== null && speaking !== turn.turn}
               className={OUTLINE}
             >
-              ▶ {t("Escuchar a la coordinadora", "Listen to the coordinator")}
+              ▶ {t("Escuchar", "Listen")}
             </button>
             <label className="block space-y-1" htmlFor={`answer-${turn.turn}`}>
               <span className="text-sm font-semibold text-ink">{t("Tu respuesta", "Your reply")}</span>
@@ -128,9 +150,16 @@ export default function Unit1Capstone({ capstone, videoSlot, locale }) {
                 </p>
                 <p className="text-sm font-semibold text-slate-700">{t("Respuesta modelo", "Model answer")}</p>
                 <p className="text-base text-ink">{verdict.model}</p>
-                <p className="text-sm text-slate-600">
-                  {t("Elementos clave", "Key elements")}: {verdict.keyElements}
-                </p>
+                {verdict.keyElements && (
+                  <p className="text-sm text-slate-600">
+                    {t("Elementos clave", "Key elements")}: {verdict.keyElements}
+                  </p>
+                )}
+                {!verdict.correct && capstone.turnsFollowLessons && (
+                  <Link href={`${unitHref(unit)}/l0${turn.turn}`} className="inline-block text-sm font-semibold text-teal-800 underline">
+                    {t(`Repasar la lección ${turn.turn}`, `Review lesson ${turn.turn}`)}
+                  </Link>
+                )}
               </div>
             )}
           </section>
@@ -144,8 +173,13 @@ export default function Unit1Capstone({ capstone, videoSlot, locale }) {
         {message && <p role="status" className="text-base font-semibold text-ink">{message}</p>}
         {result && (
           <p className="text-base text-ink">
-            {t("Puntaje de la unidad", "Unit score")}: {progress.unitScore} / 100
+            {t("Puntaje de la unidad", "Unit score")}: {current.unitScore} / 100
           </p>
+        )}
+        {current.passed && nextUnit?.unlocked && (
+          <Link href={unitHref(unit + 1)} className={`inline-block ${PRIMARY}`}>
+            {t(`Ir a la Unidad ${unit + 1}`, `Go to Unit ${unit + 1}`)}
+          </Link>
         )}
       </div>
     </div>

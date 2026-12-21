@@ -5,11 +5,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import AuthForm from "@/components/portal/AuthForm";
 import { currentUser, logout, PlacementApiError } from "@/lib/placementApi";
-import { currentLessonHref, unit1Progress } from "@/lib/courseApi";
+import { courseProgress, currentLessonHref } from "@/lib/courseApi";
 
 const PortalContext = createContext(null);
 
-// { user, progress, setProgress }. progress is the Unit 1 record returned by the backend.
+// { user, progress, setProgress }. progress is the course record returned by the backend.
 export function usePortal() {
   return useContext(PortalContext);
 }
@@ -26,7 +26,7 @@ export default function PortalShell({ locale, children }) {
 
   useEffect(() => {
     let active = true;
-    Promise.all([currentUser(), unit1Progress()])
+    Promise.all([currentUser(), courseProgress()])
       .then(([account, course]) => {
         if (!active) return;
         setUser(account.user);
@@ -82,10 +82,11 @@ export default function PortalShell({ locale, children }) {
     );
   }
 
-  const unitHref = "/mi-espacio/unidad-1";
+  const inUnit = /^\/mi-espacio\/unidad-\d+$/.test(pathname);
+  const inLesson = /^\/mi-espacio\/unidad-\d+\//.test(pathname);
   const links = [
-    { href: "/mi-espacio", label: t("Mis cursos", "My courses"), active: pathname === "/mi-espacio" || pathname === unitHref },
-    { href: currentLessonHref(progress), label: t("Lección actual", "Current lesson"), active: pathname.startsWith(`${unitHref}/`) },
+    { href: "/mi-espacio", label: t("Mis cursos", "My courses"), active: pathname === "/mi-espacio" || inUnit },
+    { href: currentLessonHref(progress), label: t("Lección actual", "Current lesson"), active: inLesson },
     { href: "/mi-espacio/progreso", label: t("Progreso y dominio", "Progress and mastery") },
     { href: "/mi-espacio/evaluacion", label: t("Mis evaluaciones", "My assessments"), active: pathname.startsWith("/mi-espacio/evaluacion") },
     { href: "/mi-espacio/horario", label: t("Horario", "Schedule") },

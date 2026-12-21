@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { UNIT1_VIDEOS } from "@/content/unit1Videos";
+import { UNIT_VIDEOS } from "@/content/unitVideos";
 
-// Shows the video set for this slot in unit1Videos.js, or the fallback card when the slot is empty or the
+// Shows the video set for this slot in unitVideos.js, or the fallback card when the slot is empty or the
 // file does not load.
-export default function UnitVideoSlot({ slotId, title, fallback }) {
+export default function VideoSlot({ slotId, title, fallback }) {
   const [failed, setFailed] = useState(false);
-  const src = UNIT1_VIDEOS[slotId];
+  const src = UNIT_VIDEOS[slotId];
 
   if (!src || failed) return fallback;
 

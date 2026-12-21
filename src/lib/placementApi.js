@@ -99,6 +99,14 @@ export function logout() {
   return call("/auth/logout", { method: "POST" });
 }
 
+export function requestPasswordReset(email) {
+  return call("/auth/password/forgot", { method: "POST", body: { email } });
+}
+
+export function resetPassword(token, password) {
+  return call("/auth/password/reset", { method: "POST", body: { token, password } });
+}
+
 export function currentUser() {
   return call("/auth/me");
 }

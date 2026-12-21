@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { login, PlacementApiError, register } from "@/lib/placementApi";
 import { isValidEmail } from "@/lib/api";
 
@@ -45,7 +46,7 @@ export default function AuthForm({ t, onSignedIn }) {
         setError(t("Correo o contraseña incorrectos.", "Incorrect email or password."));
       } else if (caught instanceof PlacementApiError && caught.status === 409) {
         setError(t("Ya existe una cuenta con este correo. Inicia sesión.", "An account with this email already exists. Please sign in."));
-      } else if (caught instanceof PlacementApiError && caught.status === 400) {
+      } else if (caught instanceof PlacementApiError && (caught.status === 400 || caught.status === 429)) {
         setError(caught.message);
       } else {
         setError(t("No pudimos conectar. Intenta de nuevo.", "We could not connect. Please try again."));
@@ -89,6 +90,11 @@ export default function AuthForm({ t, onSignedIn }) {
           {mode === "login" ? t("No tengo cuenta", "I need an account") : t("Ya tengo cuenta", "I already have an account")}
         </button>
       </div>
+      {mode === "login" && (
+        <Link href="/recuperar-contrasena" className="inline-block text-sm font-semibold text-teal-800 underline">
+          {t("Olvidé mi contraseña", "I forgot my password")}
+        </Link>
+      )}
     </form>
   );
 }
