@@ -51,6 +51,14 @@ function AttemptCard({ item, t, locale }) {
         </dl>
       )}
 
+      {isFinal && (
+        <p className="text-sm text-slate-700">
+          {item.unit === 1
+            ? t("Los COP 50.000 de tu evaluación se abonan al 100 % a tu primer mes de estudio.", "Your COP 50,000 assessment fee is credited 100% toward your first month of study.")
+            : t("Los COP 50.000 cubren tu evaluación oral y la revisión académica. Tu mensualidad inicia al matricularte en la unidad asignada.", "The COP 50,000 fee covers your speaking evaluation and academic review. Regular monthly tuition begins when you enroll in your assigned unit.")}
+        </p>
+      )}
+
       <div className="flex flex-wrap gap-3">
         {isFinal && (
           <a href={studentReportUrl(item.id)} download className={OUTLINE}>

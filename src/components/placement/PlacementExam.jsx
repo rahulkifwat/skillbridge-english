@@ -5,6 +5,8 @@ import SpeakingInterview from "@/components/placement/SpeakingInterview";
 import { isValidEmail } from "@/lib/api";
 import { attemptStatus, createAttempt, finalizeAttempt, PlacementApiError, uploadRecording } from "@/lib/placementApi";
 import { clearSession, readSession, writeSession } from "@/lib/placementSession";
+import Link from "next/link";
+import { normalizeWhatsapp } from "@/lib/whatsapp";
 import {
   NEUTRAL_CLOSING,
   SECTION_01,
@@ -231,9 +233,11 @@ function errorMessage(caught) {
 // Restores the saved draft. Runs on the client only, after hydration (see the hydration gate below).
 function initialDraft() {
   const saved = readSession();
+  // A draft from before the WhatsApp field goes back to the first step, with its answers kept.
+  const complete = saved?.attempt || normalizeWhatsapp(saved?.intake?.whatsapp);
   return {
-    step: saved?.step ?? "intro",
-    intake: saved?.intake ?? { name: "", email: "" },
+    step: complete ? saved.step ?? "intro" : "intro",
+    intake: { name: "", email: "", whatsapp: "", ...saved?.intake },
     answers: saved?.answers ?? {},
     notes: saved?.notes ?? "",
     writing: saved?.writing ?? { A: "", B: "" },
@@ -241,7 +245,8 @@ function initialDraft() {
   };
 }
 
-export default function PlacementExam() {
+// fee: the academy's approved text about the COP 50,000 fee, { es, en }.
+export default function PlacementExam({ fee }) {
   // false during server render and hydration, true afterwards. Storage is read only after that, so the
   // markup matches the server's and a refresh does not cause a hydration mismatch.
   const hydrated = useSyncExternalStore(noopSubscribe, onClient, onServer);
@@ -315,6 +320,10 @@ export default function PlacementExam() {
       setIntakeError("Escribe un correo válido. / Enter a valid email address.");
       return;
     }
+    if (!normalizeWhatsapp(intake.whatsapp)) {
+      setIntakeError("Escribe un número de WhatsApp válido. Si no es de Colombia, empieza con + y el código del país. / Enter a valid WhatsApp number. If it is not from Colombia, start with + and the country code.");
+      return;
+    }
     setIntakeError(null);
     next("intro");
   }
@@ -332,6 +341,7 @@ export default function PlacementExam() {
         notes,
         name: intake.name.trim(),
         email: intake.email.trim(),
+        whatsapp: intake.whatsapp.trim(),
         locale: "es",
       });
       setSavedTurns([]);
@@ -408,7 +418,23 @@ export default function PlacementExam() {
               required
             />
           </label>
+          <label className="block space-y-1">
+            <span className="text-sm font-semibold text-ink">WhatsApp</span>
+            <input
+              type="tel"
+              autoComplete="tel"
+              placeholder="300 123 4567"
+              value={intake.whatsapp}
+              onChange={(e) => setIntake((i) => ({ ...i, whatsapp: e.target.value }))}
+              className="w-full rounded-lg border border-slate-300 bg-white p-3 text-base"
+              required
+            />
+          </label>
         </div>
+        <p className="text-sm text-slate-600">
+          Usaremos tus datos para contactarte sobre tu evaluación. / We will use your details to contact you about your assessment.{" "}
+          <Link href="/privacidad" target="_blank" className="font-semibold text-teal-800 underline">Privacidad / Privacy</Link>
+        </p>
         {intakeError && <p role="alert" className="text-sm text-red-700">{intakeError}</p>}
         <button type="submit" className={PRIMARY}>Comenzar / Start</button>
       </form>
@@ -496,6 +522,11 @@ export default function PlacementExam() {
     <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6">
       <p className="text-lg text-ink">{NEUTRAL_CLOSING.en}</p>
       <p className="text-lg text-ink">{NEUTRAL_CLOSING.es}</p>
+      <div className="space-y-3 border-t border-slate-200 pt-4 text-base text-slate-700">
+        <h2 className="font-semibold text-ink">Costo de la evaluación / Assessment fee</h2>
+        <p lang="es">{fee.es}</p>
+        <p lang="en">{fee.en}</p>
+      </div>
     </div>
   );
 }

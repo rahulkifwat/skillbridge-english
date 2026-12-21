@@ -192,6 +192,11 @@ export default function EvaluatorReview({ id }) {
         <div className="min-w-0">
           <h1 className="text-2xl font-semibold text-ink">{submission.name || "—"}</h1>
           <p className="break-all text-sm text-slate-600">{submission.email || "—"} · ID {submission.id.slice(0, 8)}</p>
+          {submission.whatsapp && (
+            <a href={`https://wa.me/${submission.whatsapp.slice(1)}`} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-teal-800 underline">
+              WhatsApp {submission.whatsapp}
+            </a>
+          )}
         </div>
         <span className="rounded-full bg-teal-50 px-3 py-1 text-sm font-semibold text-teal-800">
           {isFinal ? "Final" : submission.reviewStatus === "draft" ? "Borrador / Draft" : "Sin revisar / Unreviewed"}

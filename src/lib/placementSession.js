@@ -27,6 +27,7 @@ export function sanitizeSession(raw) {
     out.intake = {
       name: typeof raw.intake.name === "string" ? raw.intake.name.slice(0, 120) : "",
       email: typeof raw.intake.email === "string" ? raw.intake.email.slice(0, 190) : "",
+      whatsapp: typeof raw.intake.whatsapp === "string" ? raw.intake.whatsapp.slice(0, 30) : "",
     };
   }
 

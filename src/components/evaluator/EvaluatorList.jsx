@@ -64,7 +64,7 @@ export default function EvaluatorList() {
       <div className="grid gap-3 md:grid-cols-[1fr_auto_auto]">
         <input
           type="search"
-          placeholder="Buscar por nombre, correo o ID / Search by name, email or ID"
+          placeholder="Buscar por nombre, correo, WhatsApp o ID / Search by name, email, WhatsApp or ID"
           value={filters.q}
           onChange={(e) => update({ q: e.target.value })}
           className="w-full rounded-lg border border-slate-300 bg-white p-3 text-base"
