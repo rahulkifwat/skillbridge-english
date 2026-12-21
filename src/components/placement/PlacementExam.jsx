@@ -6,6 +6,7 @@ import { isValidEmail } from "@/lib/api";
 import { attemptStatus, createAttempt, finalizeAttempt, PlacementApiError, uploadRecording } from "@/lib/placementApi";
 import { clearSession, readSession, writeSession } from "@/lib/placementSession";
 import Link from "next/link";
+import { assessmentPaymentLink } from "@/lib/academy";
 import { normalizeWhatsapp } from "@/lib/whatsapp";
 import {
   NEUTRAL_CLOSING,
@@ -526,6 +527,11 @@ export default function PlacementExam({ fee }) {
         <h2 className="font-semibold text-ink">Costo de la evaluación / Assessment fee</h2>
         <p lang="es">{fee.es}</p>
         <p lang="en">{fee.en}</p>
+        {attempt && (
+          <a href={assessmentPaymentLink({ name: intake.name.trim(), id: attempt.id })} target="_blank" rel="noopener noreferrer" className={`inline-block ${PRIMARY}`}>
+            Pagar por WhatsApp / Pay via WhatsApp
+          </a>
+        )}
       </div>
     </div>
   );

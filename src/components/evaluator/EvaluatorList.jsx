@@ -14,7 +14,7 @@ function formatDate(value) {
 }
 
 export default function EvaluatorList() {
-  const [filters, setFilters] = useState({ q: "", status: "", reviewStatus: "" });
+  const [filters, setFilters] = useState({ q: "", status: "", reviewStatus: "", payment: "" });
   const [page, setPage] = useState(1);
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
@@ -61,13 +61,13 @@ export default function EvaluatorList() {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-3 md:grid-cols-[1fr_auto_auto]">
+      <div className="grid gap-3 md:grid-cols-3">
         <input
           type="search"
           placeholder="Buscar por nombre, correo, WhatsApp o ID / Search by name, email, WhatsApp or ID"
           value={filters.q}
           onChange={(e) => update({ q: e.target.value })}
-          className="w-full rounded-lg border border-slate-300 bg-white p-3 text-base"
+          className="w-full rounded-lg border border-slate-300 bg-white p-3 text-base md:col-span-3"
           aria-label="Buscar / Search"
         />
         <select
@@ -91,6 +91,16 @@ export default function EvaluatorList() {
           <option value="draft">Borrador / Draft</option>
           <option value="final">Final / Final</option>
         </select>
+        <select
+          value={filters.payment}
+          onChange={(e) => update({ payment: e.target.value })}
+          className="rounded-lg border border-slate-300 bg-white p-3 text-base"
+          aria-label="Pago / Payment"
+        >
+          <option value="">Todos los pagos / All payments</option>
+          <option value="pending">Pago pendiente / Payment pending</option>
+          <option value="paid">Pagado / Paid</option>
+        </select>
       </div>
 
       <p className="text-sm text-slate-600" aria-live="polite">
@@ -112,7 +122,8 @@ export default function EvaluatorList() {
             <dl className="mt-3 grid grid-cols-2 gap-2 text-sm text-slate-700">
               <div><dt className="text-slate-500">Estado / Status</dt><dd>{STATUS_LABEL[item.status]}</dd></div>
               <div><dt className="text-slate-500">Automática / Auto</dt><dd>{item.autoPoints} / {item.autoMax}</dd></div>
-              <div className="col-span-2"><dt className="text-slate-500">Enviado / Submitted</dt><dd>{formatDate(item.completedAt || item.createdAt)}</dd></div>
+              <div><dt className="text-slate-500">Pago / Payment</dt><dd className={item.paid ? "text-emerald-800" : "font-semibold text-amber-800"}>{item.paid ? "Pagado / Paid" : "Pendiente / Pending"}</dd></div>
+              <div><dt className="text-slate-500">Enviado / Submitted</dt><dd>{formatDate(item.completedAt || item.createdAt)}</dd></div>
             </dl>
             <Link href={`/evaluador/${item.id}`} className="mt-3 inline-block text-sm font-semibold text-teal-800 underline">
               Revisar / Review

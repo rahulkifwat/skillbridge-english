@@ -1,11 +1,9 @@
 import Image from "next/image";
 import ContactForm from "@/components/forms/ContactForm";
 import { PageHero, Prose, Section } from "@/components/ui/primitives";
+import { ACADEMY_WHATSAPP } from "@/lib/academy";
 import { getLocale } from "@/lib/locale";
 import { PAGES } from "@/content/copy";
-
-// Academy WhatsApp line: +57 321 233 0170 (digits only, country code first).
-const WHATSAPP_NUMBER = "573212330170";
 
 export default async function ContactPage() {
   const locale = await getLocale();
@@ -31,7 +29,7 @@ export default async function ContactPage() {
             </div>
             <div className="mt-8 space-y-3">
               <a
-                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                href={`https://wa.me/${ACADEMY_WHATSAPP}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex w-full items-center justify-center rounded-lg bg-green-600 px-5 py-3 text-sm font-semibold text-white hover:bg-green-700 sm:w-auto"

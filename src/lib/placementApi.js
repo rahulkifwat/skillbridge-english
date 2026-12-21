@@ -140,6 +140,11 @@ export function finalizeReview(id) {
   return admin(`/submissions/${id}/finalize`, { method: "POST" });
 }
 
+// payment: { paid: true, method, reference } or { paid: false }
+export function savePayment(id, payment) {
+  return admin(`/submissions/${id}/payment`, { method: "PATCH", body: payment });
+}
+
 export function audioUrl(id, part, turn) {
   return `${base()}/placement/admin/submissions/${id}/audio/${part}/${turn}`;
 }

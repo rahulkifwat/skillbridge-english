@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import PaymentPanel from "@/components/evaluator/PaymentPanel";
 import { useEffect, useState } from "react";
 import {
   audioUrl,
@@ -202,6 +203,8 @@ export default function EvaluatorReview({ id }) {
           {isFinal ? "Final" : submission.reviewStatus === "draft" ? "Borrador / Draft" : "Sin revisar / Unreviewed"}
         </span>
       </header>
+
+      <PaymentPanel submission={submission} />
 
       {isFinal && result && (
         <section className={PANEL} aria-label="Resultado final">

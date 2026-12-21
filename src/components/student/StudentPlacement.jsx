@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { assessmentPaymentLink } from "@/lib/academy";
 import { myPlacementAttempts, studentReportUrl } from "@/lib/placementApi";
 
 const PANEL = "rounded-2xl border border-slate-200 bg-white p-5 shadow-sm";
@@ -56,6 +57,20 @@ function AttemptCard({ item, t, locale }) {
           {item.unit === 1
             ? t("Los COP 50.000 de tu evaluación se abonan al 100 % a tu primer mes de estudio.", "Your COP 50,000 assessment fee is credited 100% toward your first month of study.")
             : t("Los COP 50.000 cubren tu evaluación oral y la revisión académica. Tu mensualidad inicia al matricularte en la unidad asignada.", "The COP 50,000 fee covers your speaking evaluation and academic review. Regular monthly tuition begins when you enroll in your assigned unit.")}
+        </p>
+      )}
+
+      {item.status === "complete" && (
+        <p className="text-sm text-slate-700">
+          {t("Pago de la evaluación", "Assessment payment")}: <strong>{item.paid ? t("recibido", "received") : t("pendiente", "pending")}</strong>
+          {!item.paid && (
+            <>
+              {" · "}
+              <a href={assessmentPaymentLink({ id: item.id })} target="_blank" rel="noopener noreferrer" className="font-semibold text-teal-800 underline">
+                {t("Pagar por WhatsApp", "Pay via WhatsApp")}
+              </a>
+            </>
+          )}
         </p>
       )}
 
