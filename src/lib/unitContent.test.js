@@ -5,7 +5,7 @@ import { UNIT_VIDEOS } from "../content/unitVideos.js";
 import { currentLessonHref } from "./courseApi.js";
 
 test("every unit has 8 complete lessons and a capstone", () => {
-  assert.deepEqual(UNITS.map((unit) => unit.number), [1, 2, 3]);
+  assert.deepEqual(UNITS.map((unit) => unit.number), [1, 2, 3, 4]);
   for (const unit of UNITS) {
     assert.equal(unit.lessons.length, 8);
     for (const lesson of unit.lessons) {
@@ -13,7 +13,7 @@ test("every unit has 8 complete lessons and a capstone", () => {
       assert.ok(lesson.goal.es && lesson.goal.en);
     }
     assert.deepEqual(unit.capstone.turns.map((turn) => turn.turn), unit.capstone.turns.map((_, i) => i + 1));
-    assert.equal(unit.capstone.turns.length, { 1: 8, 2: 8, 3: 10 }[unit.number]);
+    assert.equal(unit.capstone.turns.length, { 1: 8, 2: 8, 3: 10, 4: 5 }[unit.number]);
   }
 });
 
@@ -30,7 +30,7 @@ test("no answer key is sent to the browser", () => {
 test("each unit has its 10 video slots", () => {
   const ids = UNITS.flatMap((unit) => [unit.introVideoSlot, ...unit.lessons.map((lesson) => lesson.videoSlot), unit.capstoneVideoSlot]);
   assert.deepEqual(Object.keys(UNIT_VIDEOS), ids);
-  assert.deepEqual(ids, [1, 2, 3].flatMap((u) => [`U${u}_INTRO_20S`, ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `U${u}_L0${n}_VID`), `U${u}_CAPSTONE_VID`]));
+  assert.deepEqual(ids, [1, 2, 3, 4].flatMap((u) => [`U${u}_INTRO_20S`, ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `U${u}_L0${n}_VID`), `U${u}_CAPSTONE_VID`]));
 });
 
 test("no production notes reach the student", () => {

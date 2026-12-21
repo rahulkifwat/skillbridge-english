@@ -35,4 +35,15 @@ export const UNIT_VIDEOS = {
   U3_L07_VID: "",
   U3_L08_VID: "",
   U3_CAPSTONE_VID: "",
+
+  U4_INTRO_20S: "",
+  U4_L01_VID: "",
+  U4_L02_VID: "",
+  U4_L03_VID: "",
+  U4_L04_VID: "",
+  U4_L05_VID: "",
+  U4_L06_VID: "",
+  U4_L07_VID: "",
+  U4_L08_VID: "",
+  U4_CAPSTONE_VID: "",
 };

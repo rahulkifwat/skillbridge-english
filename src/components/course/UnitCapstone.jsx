@@ -88,21 +88,22 @@ export default function UnitCapstone({ unit, capstone, videoSlot, locale }) {
         </h2>
         <VideoSlot slotId={videoSlot} title={capstone.title[locale]} fallback={fallback} />
         <p className="text-base text-slate-700">{capstone.scene[locale]}</p>
-        {capstone.schedule && (
+        {capstone.table && (
           <table lang="en" className="w-full text-left text-sm sm:text-base">
             <thead>
               <tr className="border-b border-slate-300 text-slate-600">
-                <th scope="col" className="py-2 pr-3">Day</th>
-                <th scope="col" className="py-2 pr-3">Hours</th>
-                <th scope="col" className="py-2">First task</th>
+                {capstone.table.columns.map((column) => (
+                  <th key={column} scope="col" className="py-2 pr-3">{column}</th>
+                ))}
               </tr>
             </thead>
             <tbody>
-              {capstone.schedule.map(([day, hours, task]) => (
-                <tr key={day} className="border-b border-slate-200">
-                  <th scope="row" className="py-2 pr-3 font-medium text-ink">{day}</th>
-                  <td className="py-2 pr-3">{hours}</td>
-                  <td className="py-2">{task}</td>
+              {capstone.table.rows.map(([name, ...cells]) => (
+                <tr key={name} className="border-b border-slate-200">
+                  <th scope="row" className="py-2 pr-3 font-medium text-ink">{name}</th>
+                  {cells.map((cell) => (
+                    <td key={cell} className="py-2 pr-3">{cell}</td>
+                  ))}
                 </tr>
               ))}
             </tbody>

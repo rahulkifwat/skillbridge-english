@@ -1478,38 +1478,45 @@ export const UNIT2 = {
       "es": "Es lunes. Eres Alex y trabajas en la recepción de un centro de formación. Usa el horario para orientar a una estudiante nueva. En el turno 7, haz tú la pregunta. En el turno 8, da dos instrucciones.",
       "en": "It is Monday. You are Alex and you work at the front desk of a training center. Use the schedule to help a new student. In turn 7, you ask the question. In turn 8, give two instructions."
     },
-    "schedule": [
-      [
-        "Monday",
-        "8:30 a.m. – 4:00 p.m.",
-        "Check the list"
+    "table": {
+      "columns": [
+        "Day",
+        "Hours",
+        "First task"
       ],
-      [
-        "Tuesday",
-        "9:00 a.m. – 5:00 p.m.",
-        "Print badges"
-      ],
-      [
-        "Wednesday",
-        "8:30 a.m. – noon",
-        "Open the lab"
-      ],
-      [
-        "Thursday",
-        "9:00 a.m. – 5:00 p.m.",
-        "Check email"
-      ],
-      [
-        "Friday",
-        "8:00 a.m. – 2:00 p.m.",
-        "Call the office"
-      ],
-      [
-        "Saturday + Sunday",
-        "Off",
-        "No shift"
+      "rows": [
+        [
+          "Monday",
+          "8:30 a.m. – 4:00 p.m.",
+          "Check the list"
+        ],
+        [
+          "Tuesday",
+          "9:00 a.m. – 5:00 p.m.",
+          "Print badges"
+        ],
+        [
+          "Wednesday",
+          "8:30 a.m. – noon",
+          "Open the lab"
+        ],
+        [
+          "Thursday",
+          "9:00 a.m. – 5:00 p.m.",
+          "Check email"
+        ],
+        [
+          "Friday",
+          "8:00 a.m. – 2:00 p.m.",
+          "Call the office"
+        ],
+        [
+          "Saturday + Sunday",
+          "Off",
+          "No shift"
+        ]
       ]
-    ],
+    },
     "notes": "Rosa teaches English on Monday at ten. She is in room six. You always wear a badge. New students sign in first. Then they take a seat.",
     "turns": [
       {
