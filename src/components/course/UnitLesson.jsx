@@ -5,6 +5,8 @@ import Link from "next/link";
 import VideoSlot from "@/components/course/VideoSlot";
 import { speakAndWait } from "@/lib/placementSpeech";
 import TeacherPractice from "@/components/course/TeacherPractice";
+import { VisualIntro, VisualPractice } from "@/components/course/LessonVisuals";
+import SpeakButton from "@/components/course/SpeakButton";
 import { usePortal } from "@/components/portal/PortalShell";
 import { completePart, PASS_SCORE, submitLesson, unitHref, unitProgress } from "@/lib/courseApi";
 
@@ -14,7 +16,10 @@ const PANEL = "space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow
 const INPUT = "w-full rounded-lg border border-slate-300 bg-white p-3 text-base";
 const LOCKED = "rounded-xl bg-slate-100 p-5 text-base text-slate-700";
 
-export default function UnitLesson({ unit, lesson, nextId, locale }) {
+// The full sentence for a fill-in item: the blank filled, the Spanish clue in brackets removed.
+const fullSentence = (prompt, answer) => prompt.replace("___", answer).replace(/\s*\([^()]*\)\s*$/, "");
+
+export default function UnitLesson({ unit, lesson, visual, nextId, locale }) {
   const en = locale === "en";
   const t = (es, english) => (en ? english : es);
 
@@ -149,6 +154,8 @@ export default function UnitLesson({ unit, lesson, nextId, locale }) {
 
   return (
     <div className="space-y-8">
+      <VisualIntro visual={visual} t={t} />
+
       {/* Part A */}
       <section className={PANEL} aria-labelledby="part-a">
         <h2 id="part-a" className="text-lg font-semibold text-ink">
@@ -169,12 +176,21 @@ export default function UnitLesson({ unit, lesson, nextId, locale }) {
               </summary>
               {teacher.text && <p className="mt-3 text-base leading-relaxed text-slate-700">{teacher.text}</p>}
               {teacher.textEs && <p lang="es" className="mt-2 text-base leading-relaxed text-slate-700">{teacher.textEs}</p>}
-              {teacher.example && <p lang="en" className="mt-2 text-base font-semibold text-ink">{teacher.example}</p>}
+              {teacher.example && (
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <p lang="en" className="text-base font-semibold text-ink">{teacher.example}</p>
+                  <SpeakButton text={teacher.example} title={t("Escuchar el ejemplo", "Hear the example")} />
+                </div>
+              )}
               {teacher.words && (
                 <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-4">
                   {teacher.words.map(([word, meaning]) => (
                     <div key={word}>
-                      <dt lang="en" className="text-base font-semibold text-ink">{word}</dt>
+                      <dt lang="en" className="text-base font-semibold text-ink">
+                        <button type="button" onClick={() => speakAndWait(word)} className="hover:text-teal-800 hover:underline" aria-label={`▶ ${word}`}>
+                          {word} <span aria-hidden="true" className="text-xs text-teal-700">▶</span>
+                        </button>
+                      </dt>
                       <dd lang="es" className="text-sm text-slate-600">{meaning}</dd>
                     </div>
                   ))}
@@ -222,11 +238,18 @@ export default function UnitLesson({ unit, lesson, nextId, locale }) {
                   {translationShown.includes(i) ? t("Ocultar traducción", "Hide translation") : t("Ver traducción", "Show translation")}
                 </button>
               </div>
-              {translationShown.includes(i) && <p className="mt-2 text-sm text-slate-700">{model.es}</p>}
+              {translationShown.includes(i) && (
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <p lang="es" className="text-sm text-slate-700">{model.es}</p>
+                  <SpeakButton text={model.es} lang="es-CO" title={t("Escuchar en español", "Hear it in Spanish")} />
+                </div>
+              )}
             </li>
           ))}
         </ol>
       </section>
+
+      <VisualPractice visual={visual} t={t} />
 
       {/* Parts C and D */}
       <section className={PANEL} aria-labelledby="practice">
@@ -274,7 +297,9 @@ export default function UnitLesson({ unit, lesson, nextId, locale }) {
                     {verdict && !verdict.correct && (
                       <p className="text-sm text-red-700">{t("Respuesta correcta:", "Correct answer:")} {verdict.key}</p>
                     )}
-                    {verdict?.correct && <p className="text-sm text-emerald-800">✓</p>}
+                    {verdict && (
+                      <SpeakButton text={fullSentence(prompt, verdict.key)} label={verdict.correct ? "✓" : undefined} title={t("Escuchar la oración correcta", "Hear the correct sentence")} />
+                    )}
                   </li>
                 );
               })}
@@ -307,7 +332,9 @@ export default function UnitLesson({ unit, lesson, nextId, locale }) {
                     {verdict && !verdict.correct && (
                       <p className="text-sm text-red-700">{t("Respuesta correcta:", "Correct answer:")} {verdict.key}</p>
                     )}
-                    {verdict?.correct && <p className="text-sm text-emerald-800">✓</p>}
+                    {verdict && (
+                      <SpeakButton text={verdict.key} label={verdict.correct ? "✓" : undefined} title={t("Escuchar la oración correcta", "Hear the correct sentence")} />
+                    )}
                   </li>
                 );
               })}

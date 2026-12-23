@@ -3,6 +3,7 @@ import PortalHeading from "@/components/portal/PortalHeading";
 import UnitCapstone from "@/components/course/UnitCapstone";
 import UnitLesson from "@/components/course/UnitLesson";
 import { UNITS } from "@/content/units";
+import { UNIT_VISUALS } from "@/content/visuals";
 import { getLocale } from "@/lib/locale";
 
 export default async function UnitLessonPage({ params }) {
@@ -29,7 +30,7 @@ export default async function UnitLessonPage({ params }) {
   return (
     <>
       <PortalHeading eyebrow={`${unitLabel} · ${en ? "Lesson" : "Lección"} ${lesson.number} · ${unit.cefr}`} title={lesson.title} intro={lesson.goal[locale]} />
-      <UnitLesson key={lesson.id} unit={unit.number} lesson={lesson} nextId={unit.lessons[index + 1]?.id} locale={locale} />
+      <UnitLesson key={lesson.id} unit={unit.number} lesson={lesson} visual={UNIT_VISUALS[unit.number]?.[lesson.id]} nextId={unit.lessons[index + 1]?.id} locale={locale} />
     </>
   );
 }

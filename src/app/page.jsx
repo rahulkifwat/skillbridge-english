@@ -30,7 +30,7 @@ export default async function HomePage() {
           ))}
         </ul>
       </Section>
-
+ 
       <Section>
         <div className="grid gap-10 lg:grid-cols-2">
           <VideoFigure

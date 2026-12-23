@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import VideoSlot from "@/components/course/VideoSlot";
 import { speakAndWait } from "@/lib/placementSpeech";
+import SpeakButton from "@/components/course/SpeakButton";
 import { usePortal } from "@/components/portal/PortalShell";
 import { submitCapstone, unitHref, unitProgress } from "@/lib/courseApi";
 
@@ -152,7 +153,10 @@ export default function UnitCapstone({ unit, capstone, videoSlot, locale }) {
                   {verdict.correct ? t("✓ Correcto", "✓ Correct") : t("✗ Revisa este turno", "✗ Review this turn")}
                 </p>
                 <p className="text-sm font-semibold text-slate-700">{t("Respuesta modelo", "Model answer")}</p>
-                <p className="text-base text-ink">{verdict.model}</p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <p lang="en" className="text-base text-ink">{verdict.model}</p>
+                  <SpeakButton text={verdict.model.replace(/\[[^\]]*\]/g, "")} title={t("Escuchar la respuesta modelo", "Hear the model answer")} />
+                </div>
                 {verdict.keyElements && (
                   <p className="text-sm text-slate-600">
                     {t("Elementos clave", "Key elements")}: {verdict.keyElements}

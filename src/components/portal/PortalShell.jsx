@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import AuthForm from "@/components/portal/AuthForm";
+import { SpeedToggle } from "@/components/course/SpeakButton";
 import { currentUser, logout, PlacementApiError } from "@/lib/placementApi";
 import { courseProgress, currentLessonHref } from "@/lib/courseApi";
 
@@ -119,6 +120,7 @@ export default function PortalShell({ locale, children }) {
               })}
             </ul>
           </nav>
+          <SpeedToggle t={t} />
           <button type="button" onClick={signOut} className="px-4 py-2 text-sm font-semibold text-teal-800 underline">
             {t("Cerrar sesión", "Sign out")}
           </button>
