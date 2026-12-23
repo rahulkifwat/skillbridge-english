@@ -25,4 +25,6 @@ next-env.d.ts
 !/public/media/Contact_us_student_support.jpg
 !/public/media/Student_dashboard_preview.jpg
 !/public/media/Student_support_editorial.jpg
+# Lesson pictures (small JPEGs from the illustrated unit PDFs)
+!/public/media/units/
 .gstack/
