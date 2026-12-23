@@ -32,5 +32,5 @@ test("picture practice belongs to real lessons, and every answer is one of its o
   }
   assert.equal(UNIT_VISUALS[1].l01.alphabet.length, 26);
   assert.equal(UNIT_VISUALS[1].l05.numbers.length, 101);
-  for (const unit of ["2", "3", "4"]) assert.equal(Object.keys(UNIT_VISUALS[unit]).length, 8);
+  for (const unit of ["2", "3", "4", "5"]) assert.equal(Object.keys(UNIT_VISUALS[unit]).length, 8);
 });

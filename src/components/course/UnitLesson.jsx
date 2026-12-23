@@ -269,7 +269,7 @@ export default function UnitLesson({ unit, lesson, visual, nextId, locale }) {
               )}
             </p>
 
-            <h3 className="text-base font-semibold text-ink">{t("Parte C · Completa los espacios", "Part C · Fill in the blanks")}</h3>
+            <h3 className="text-base font-semibold text-ink">{lesson.drills.some((drill) => drill.options) ? t("Parte C · Elige la opción correcta", "Part C · Choose the right option") : t("Parte C · Completa los espacios", "Part C · Fill in the blanks")}</h3>
             {lesson.choices && (
               <div className="rounded-lg bg-slate-50 p-4">
                 <p className="text-sm text-slate-600">{t("Usa cada opción una sola vez:", "Use each option once:")}</p>
@@ -277,23 +277,41 @@ export default function UnitLesson({ unit, lesson, visual, nextId, locale }) {
               </div>
             )}
             <ol className="space-y-3">
-              {lesson.drills.map((prompt, i) => {
+              {lesson.drills.map((drill, i) => {
+                const prompt = typeof drill === "string" ? drill : drill.text;
                 const key = `c${i + 1}`;
                 const verdict = result?.answers[key];
                 return (
                   <li key={key} className="space-y-1">
-                    <label className="block text-base text-ink" htmlFor={key}>
+                    <label id={`${key}-label`} className="block text-base text-ink" htmlFor={drill.options ? undefined : key}>
                       {i + 1}. {prompt}
                     </label>
-                    <input
-                      id={key}
-                      type="text"
-                      autoComplete="off"
-                      spellCheck={false}
-                      value={responses[key] || ""}
-                      onChange={(e) => setResponse(key, e.target.value)}
-                      className={INPUT}
-                    />
+                    {drill.options ? (
+                      <div role="radiogroup" aria-labelledby={`${key}-label`} className="flex flex-wrap gap-2">
+                        {drill.options.map((option) => (
+                          <button
+                            key={option}
+                            type="button"
+                            role="radio"
+                            aria-checked={responses[key] === option}
+                            onClick={() => setResponse(key, option)}
+                            className={`rounded-lg border px-4 py-2 text-base font-semibold ${responses[key] === option ? "border-teal-700 bg-teal-700 text-white" : "border-slate-300 bg-white text-ink hover:bg-slate-50"}`}
+                          >
+                            {option}
+                          </button>
+                        ))}
+                      </div>
+                    ) : (
+                      <input
+                        id={key}
+                        type="text"
+                        autoComplete="off"
+                        spellCheck={false}
+                        value={responses[key] || ""}
+                        onChange={(e) => setResponse(key, e.target.value)}
+                        className={INPUT}
+                      />
+                    )}
                     {verdict && !verdict.correct && (
                       <p className="text-sm text-red-700">{t("Respuesta correcta:", "Correct answer:")} {verdict.key}</p>
                     )}

@@ -3174,5 +3174,585 @@ export const UNIT_VISUALS = {
         "pair": "Pide un sándwich de $4.50 y agua de $1.50. El cajero cobra $7.50 por error. Pide una corrección y confirma el total."
       }
     }
+  },
+  "5": {
+    "l01": {
+      "words": [
+        {
+          "word": "clinic",
+          "ipa": "/ˈklɪnɪk/",
+          "es": "clínica",
+          "image": "/media/units/u5/l01-clinic.jpg"
+        },
+        {
+          "word": "bus stop",
+          "ipa": "/ˈbʌs stɑp/",
+          "es": "parada de autobús",
+          "image": "/media/units/u5/l01-bus-stop.jpg"
+        },
+        {
+          "word": "park",
+          "ipa": "/pɑrk/",
+          "es": "parque",
+          "image": "/media/units/u5/l01-park.jpg"
+        },
+        {
+          "word": "school",
+          "ipa": "/skul/",
+          "es": "escuela",
+          "image": "/media/units/u5/l01-school.jpg"
+        }
+      ],
+      "sound": {
+        "word": "school",
+        "tip": "Empieza con /sk/ sin añadir una e. Alarga la vocal antes de la l."
+      },
+      "challenge": {
+        "pictures": [
+          "park",
+          "bus stop",
+          "school",
+          "clinic"
+        ],
+        "sentences": [
+          {
+            "text": "There ___ a clinic nearby.",
+            "options": [
+              "is",
+              "are"
+            ],
+            "answer": "is"
+          },
+          {
+            "text": "There ___ two bus stops.",
+            "options": [
+              "is",
+              "are"
+            ],
+            "answer": "are"
+          }
+        ]
+      },
+      "listening": {
+        "message": "There is a school near the park. There are two bus stops by the school. The clinic is across from the park.",
+        "questions": [
+          {
+            "q": "How many bus stops are there?",
+            "a": "Two."
+          },
+          {
+            "q": "What is across from the park?",
+            "a": "The clinic."
+          }
+        ],
+        "pair": "Dibuja los cuatro lugares del mensaje. Tapa el dibujo y describe dos lugares para que tu compañero los ubique."
+      }
+    },
+    "l02": {
+      "words": [
+        {
+          "word": "bank",
+          "ipa": "/bæŋk/",
+          "es": "banco",
+          "image": "/media/units/u5/l02-bank.jpg"
+        },
+        {
+          "word": "store",
+          "ipa": "/stɔr/",
+          "es": "tienda",
+          "image": "/media/units/u5/l02-store.jpg"
+        },
+        {
+          "word": "pharmacy",
+          "ipa": "/ˈfɑrməsi/",
+          "es": "farmacia",
+          "image": "/media/units/u5/l02-pharmacy.jpg"
+        },
+        {
+          "word": "library",
+          "ipa": "/ˈlaɪˌbrɛri/",
+          "es": "biblioteca",
+          "image": "/media/units/u5/l02-library.jpg"
+        }
+      ],
+      "sound": {
+        "word": "pharmacy",
+        "tip": "Las letras ph representan /f/. Acentúa la primera sílaba y pronuncia las otras dos suavemente."
+      },
+      "challenge": {
+        "pictures": [
+          "bank",
+          "store",
+          "library",
+          "pharmacy"
+        ],
+        "sentences": [
+          {
+            "text": "___ there a bank near here?",
+            "options": [
+              "Are",
+              "Is"
+            ],
+            "answer": "Is"
+          },
+          {
+            "text": "Are there ___ stores nearby?",
+            "options": [
+              "a",
+              "any"
+            ],
+            "answer": "any"
+          }
+        ]
+      },
+      "listening": {
+        "message": "There is a bank next to the library. There are two stores on this street. There isn't a pharmacy here.",
+        "questions": [
+          {
+            "q": "What is next to the library?",
+            "a": "A bank."
+          },
+          {
+            "q": "Is there a pharmacy here?",
+            "a": "No, there isn't."
+          }
+        ],
+        "pair": "Necesitas retirar dinero y comprar un cuaderno. Pregunta por un banco y una tienda. Tu compañero responde según el mensaje."
+      }
+    },
+    "l03": {
+      "words": [
+        {
+          "word": "street",
+          "ipa": "/strit/",
+          "es": "calle",
+          "image": "/media/units/u5/l03-street.jpg"
+        },
+        {
+          "word": "house",
+          "ipa": "/haʊs/",
+          "es": "casa",
+          "image": "/media/units/u5/l03-house.jpg"
+        },
+        {
+          "word": "envelope",
+          "ipa": "/ˈɛnvəˌloʊp/",
+          "es": "sobre",
+          "image": "/media/units/u5/l03-envelope.jpg"
+        },
+        {
+          "word": "map",
+          "ipa": "/mæp/",
+          "es": "mapa",
+          "image": "/media/units/u5/l03-map.jpg"
+        }
+      ],
+      "sound": {
+        "word": "street",
+        "tip": "Une los tres sonidos iniciales /str/. Practica street y luego Pine Street."
+      },
+      "challenge": {
+        "pictures": [
+          "street",
+          "map",
+          "house",
+          "envelope"
+        ],
+        "sentences": [
+          {
+            "text": "The house is ___ Oak Street.",
+            "options": [
+              "on",
+              "at"
+            ],
+            "answer": "on"
+          },
+          {
+            "text": "Meet me ___ 25 Pine Street.",
+            "options": [
+              "at",
+              "on"
+            ],
+            "answer": "at"
+          }
+        ]
+      },
+      "listening": {
+        "message": "The address on the envelope is 15 Oak Street. My map shows a blue house there. The red house is at 50 Oak Street.",
+        "questions": [
+          {
+            "q": "Which house is at number fifteen?",
+            "a": "The blue house."
+          },
+          {
+            "q": "What number is the red house?",
+            "a": "Fifty."
+          }
+        ],
+        "pair": "Entrega un sobre en la casa azul. Tu compañero oye fifty en vez de fifteen. Repite la dirección y confirma el color."
+      }
+    },
+    "l04": {
+      "words": [
+        {
+          "word": "go straight",
+          "ipa": "/ɡoʊ streɪt/",
+          "es": "sigue derecho",
+          "image": "/media/units/u5/l04-go-straight.jpg"
+        },
+        {
+          "word": "turn left",
+          "ipa": "/tɝn lɛft/",
+          "es": "gira a la izquierda",
+          "image": "/media/units/u5/l04-turn-left.jpg"
+        },
+        {
+          "word": "turn right",
+          "ipa": "/tɝn raɪt/",
+          "es": "gira a la derecha",
+          "image": "/media/units/u5/l04-turn-right.jpg"
+        },
+        {
+          "word": "traffic light",
+          "ipa": "/ˈtræfɪk laɪt/",
+          "es": "semáforo",
+          "image": "/media/units/u5/l04-traffic-light.jpg"
+        }
+      ],
+      "sound": {
+        "word": "right",
+        "tip": "La gh es muda. Conserva la t final al decir turn right."
+      },
+      "challenge": {
+        "pictures": [
+          "turn left",
+          "turn right",
+          "go straight",
+          "traffic light"
+        ],
+        "sentences": [
+          {
+            "text": "___ straight for one block.",
+            "options": [
+              "Go",
+              "Goes"
+            ],
+            "answer": "Go"
+          },
+          {
+            "text": "Turn ___ at the bank.",
+            "hint": "izquierda",
+            "options": [
+              "right",
+              "left"
+            ],
+            "answer": "left"
+          }
+        ]
+      },
+      "listening": {
+        "message": "Go straight for two blocks. Turn right at the traffic light. Then turn left at the bank. The park is on your right.",
+        "questions": [
+          {
+            "q": "Where do I turn right?",
+            "a": "At the traffic light."
+          },
+          {
+            "q": "Which way do I turn at the bank?",
+            "a": "Left."
+          }
+        ],
+        "pair": "Traza la ruta con el dedo. Tu compañero cambia uno de los giros al repetirla. Detecta el cambio y corrige la instrucción."
+      }
+    },
+    "l05": {
+      "words": [
+        {
+          "word": "bus",
+          "ipa": "/bʌs/",
+          "es": "autobús",
+          "image": "/media/units/u5/l05-bus.jpg"
+        },
+        {
+          "word": "train",
+          "ipa": "/treɪn/",
+          "es": "tren",
+          "image": "/media/units/u5/l05-train.jpg"
+        },
+        {
+          "word": "bike",
+          "ipa": "/baɪk/",
+          "es": "bicicleta",
+          "image": "/media/units/u5/l05-bike.jpg"
+        },
+        {
+          "word": "walk",
+          "ipa": "/wɔk/",
+          "es": "caminar",
+          "image": "/media/units/u5/l05-walk.jpg"
+        }
+      ],
+      "sound": {
+        "word": "walk",
+        "tip": "La l es muda. Termina con /k/. Practica I walk to work y distingue walk de work."
+      },
+      "challenge": {
+        "pictures": [
+          "bike",
+          "bus",
+          "train",
+          "walk"
+        ],
+        "sentences": [
+          {
+            "text": "I go to work ___ train.",
+            "options": [
+              "by",
+              "with"
+            ],
+            "answer": "by"
+          },
+          {
+            "text": "Ana goes to school ___ foot.",
+            "options": [
+              "by",
+              "on"
+            ],
+            "answer": "on"
+          }
+        ]
+      },
+      "listening": {
+        "message": "I take the bus on Mondays. On Fridays I ride my bike. Ana walks to the station and takes the train to work.",
+        "questions": [
+          {
+            "q": "When do I ride my bike?",
+            "a": "On Fridays."
+          },
+          {
+            "q": "How does Ana get to the station?",
+            "a": "She walks."
+          }
+        ],
+        "pair": "Pregunta cómo viaja tu compañero dos días distintos. Explica cómo vas tú a la estación y qué transporte tomas después."
+      }
+    },
+    "l06": {
+      "words": [
+        {
+          "word": "station",
+          "ipa": "/ˈsteɪʃən/",
+          "es": "estación",
+          "image": "/media/units/u5/l06-station.jpg"
+        },
+        {
+          "word": "taxi",
+          "ipa": "/ˈtæksi/",
+          "es": "taxi",
+          "image": "/media/units/u5/l06-taxi.jpg"
+        },
+        {
+          "word": "bridge",
+          "ipa": "/brɪdʒ/",
+          "es": "puente",
+          "image": "/media/units/u5/l06-bridge.jpg"
+        },
+        {
+          "word": "subway",
+          "ipa": "/ˈsʌbˌweɪ/",
+          "es": "metro",
+          "image": "/media/units/u5/l06-subway.jpg"
+        }
+      ],
+      "sound": {
+        "word": "bridge",
+        "tip": "La terminación dge representa un solo sonido, /dʒ/. Practica bridge y luego cross the bridge."
+      },
+      "challenge": {
+        "pictures": [
+          "bridge",
+          "subway",
+          "station",
+          "taxi"
+        ],
+        "sentences": [
+          {
+            "text": "How ___ is it to the bridge?",
+            "hint": "distancia",
+            "options": [
+              "long",
+              "far"
+            ],
+            "answer": "far"
+          },
+          {
+            "text": "How ___ does the trip take?",
+            "options": [
+              "far",
+              "long"
+            ],
+            "answer": "long"
+          }
+        ]
+      },
+      "listening": {
+        "message": "The bridge is two miles from the station. It takes ten minutes by taxi. The subway entrance is next to the bridge.",
+        "questions": [
+          {
+            "q": "How far is the bridge from the station?",
+            "a": "Two miles."
+          },
+          {
+            "q": "How long is the taxi ride?",
+            "a": "Ten minutes."
+          }
+        ],
+        "pair": "Un visitante quiere llegar al metro. Pregunta y responde sobre la distancia al puente, el tiempo en taxi y la entrada del metro."
+      }
+    },
+    "l07": {
+      "words": [
+        {
+          "word": "ticket",
+          "ipa": "/ˈtɪkɪt/",
+          "es": "boleto",
+          "image": "/media/units/u5/l07-ticket.jpg"
+        },
+        {
+          "word": "gate",
+          "ipa": "/ɡeɪt/",
+          "es": "puerta de embarque",
+          "image": "/media/units/u5/l07-gate.jpg"
+        },
+        {
+          "word": "suitcase",
+          "ipa": "/ˈsutˌkeɪs/",
+          "es": "maleta",
+          "image": "/media/units/u5/l07-suitcase.jpg"
+        },
+        {
+          "word": "clock",
+          "ipa": "/klɑk/",
+          "es": "reloj de pared",
+          "image": "/media/units/u5/l07-clock.jpg"
+        }
+      ],
+      "sound": {
+        "word": "gate",
+        "tip": "La vocal suena como el nombre de la letra A en inglés. La e final es muda."
+      },
+      "challenge": {
+        "pictures": [
+          "ticket",
+          "clock",
+          "gate",
+          "suitcase"
+        ],
+        "sentences": [
+          {
+            "text": "I need ___ one-way ticket.",
+            "options": [
+              "an",
+              "a"
+            ],
+            "answer": "a"
+          },
+          {
+            "text": "The bus leaves ___ eight twenty.",
+            "options": [
+              "on",
+              "at"
+            ],
+            "answer": "at"
+          }
+        ]
+      },
+      "listening": {
+        "message": "I have a one-way ticket and one suitcase. Bus twelve leaves from Gate fourteen at eight twenty. The clock says eight ten.",
+        "questions": [
+          {
+            "q": "Which gate do I need?",
+            "a": "Gate 14."
+          },
+          {
+            "q": "How many minutes do I have?",
+            "a": "Ten minutes."
+          }
+        ],
+        "pair": "Compra un boleto de ida. Confirma el número del autobús, la puerta y la hora. Tu compañero anuncia otra puerta. Pide una aclaración."
+      }
+    },
+    "l08": {
+      "words": [
+        {
+          "word": "apartment building",
+          "ipa": "/əˈpɑrtmənt ˌbɪldɪŋ/",
+          "es": "edificio de apartamentos",
+          "image": "/media/units/u5/l08-apartment-building.jpg"
+        },
+        {
+          "word": "playground",
+          "ipa": "/ˈpleɪˌɡraʊnd/",
+          "es": "parque infantil",
+          "image": "/media/units/u5/l08-playground.jpg"
+        },
+        {
+          "word": "shopping cart",
+          "ipa": "/ˈʃɑpɪŋ kɑrt/",
+          "es": "carrito de compras",
+          "image": "/media/units/u5/l08-shopping-cart.jpg"
+        },
+        {
+          "word": "café",
+          "ipa": "/kæˈfeɪ/",
+          "es": "cafetería",
+          "image": "/media/units/u5/l08-cafe.jpg"
+        }
+      ],
+      "sound": {
+        "word": "café",
+        "tip": "Acentúa la última sílaba. Termina con /eɪ/, como en gate y day."
+      },
+      "challenge": {
+        "pictures": [
+          "café",
+          "apartment building",
+          "playground",
+          "shopping cart"
+        ],
+        "sentences": [
+          {
+            "text": "We live in a ___ neighborhood.",
+            "options": [
+              "quietly",
+              "quiet"
+            ],
+            "answer": "quiet"
+          },
+          {
+            "text": "There are two modern ___.",
+            "options": [
+              "buildings",
+              "building"
+            ],
+            "answer": "buildings"
+          }
+        ]
+      },
+      "listening": {
+        "message": "My neighborhood is quiet. The playground is behind my apartment building. There is a small café next to the supermarket.",
+        "questions": [
+          {
+            "q": "Where is the playground?",
+            "a": "Behind my building."
+          },
+          {
+            "q": "What is next to the supermarket?",
+            "a": "A small café."
+          }
+        ],
+        "pair": "Tu compañero busca un lugar tranquilo para tomar café. Describe el barrio y ubica la cafetería y el parque infantil."
+      }
+    }
   }
 };
